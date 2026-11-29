@@ -2662,6 +2662,52 @@ def flink_asyncio_emission():
     d.save()
 
 
+def flink_mailbox_wait_cycle():
+    d = Drawing('flink-mailbox-wait-cycle', 984, '只等空位，会把完成待办也堵住', '错误等待方案 · 业务队列与 mailbox 是两个容器')
+    d.card(32,112,496,100,'Q：A 的查询已经返回','只投递 R_A，不直接移除业务队列中的 A',size=24)
+    d.arrow([(280,224),(280,248)],color='teal')
+    d.rect(32,264,496,122,PEACH)
+    d.text(280,306,'mailbox：R_A 已排队',size=25,weight=650,anchor='middle')
+    d.text(280,355,'等待任务线程 T 来执行',size=23,anchor='middle')
+    d.arrow([(280,398),(280,428)],color='rust')
+    d.rect(32,444,496,122,PEACH)
+    d.text(280,486,'T：处理 B，普通阻塞等空位',size=24,weight=650,anchor='middle')
+    d.text(280,536,'B 未入队；T 不再执行待办',size=23,anchor='middle')
+    d.arrow([(280,578),(280,608)],color='rust')
+    d.rect(32,624,496,122,PEACH)
+    d.text(280,666,'业务队列：只有 A，占用 1/1',size=24,weight=650,anchor='middle')
+    d.text(280,715,'释放空位，要先执行 R_A 并输出 A′',size=22,anchor='middle')
+    d.arrow([(529,685),(545,685),(545,325),(530,325)],color='rust')
+    d.text(280,804,'T 等空位 → 空位等 R_A → R_A 等 T',size=23,weight=650,color=RUST,anchor='middle')
+    d.rule(845)
+    d.text(280,884,'红箭头：等待依赖；绿箭头：投递待办。',size=20,anchor='middle')
+    d.text(280,921,'不考虑取消与故障，正常完成路径无法前进。',size=20,color=MUTED,anchor='middle')
+    d.text(280,958,'教学依赖图，不是实际线程追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def flink_mailbox_yield_resume():
+    d = Drawing('flink-mailbox-yield-resume', 1238, '同一线程，先释放资源再回来', '容量 1 · T 始终是任务线程 · Q 只递交结果')
+    stages=[
+        (112,'① T 处理 B，入队失败','业务队列只有 A，占用 1/1','B 仍在当前调用中，尚未发起查询',PEACH),
+        (310,'② T 在原调用内执行 yield','等待一封可执行 mail','Q 完成 A 后，投递 R_A 并唤醒 T',WHITE),
+        (508,'③ T 执行 R_A，输出 A′','A 被移除，占用变为 0/1','没有换线程；B 的原调用仍未返回',GREEN),
+        (706,'④ yield 返回，T 重试 B 入队','B 入队成功，占用重新为 1/1','此时才发起 B 的查询，然后返回',GREEN),
+        (904,'⑤ Q 投递 R_B，T 再执行它','输出 B′，业务队列最终为空','A′、B′ 各输出一次；片段结束',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,148,fill)
+        d.text(49,y+36,title,size=24,weight=650)
+        d.text(49,y+82,state,size=23)
+        d.text(49,y+127,detail,size=22,color=MUTED)
+    for y in (260,458,656,854):d.arrow([(280,y+9),(280,y+37)],color='teal')
+    d.text(280,1105,'等待条件必须重查，不是执行过 mail 就有空位。',size=21,weight=600,anchor='middle')
+    d.rule(1144)
+    d.text(280,1183,'箭头：选定教学先后，不是线程切换记录。',size=20,anchor='middle')
+    d.text(280,1220,'业务队列更新与输出，均由同一 T 完成。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2713,7 +2759,8 @@ def main():
                 flink_filesink_publication, flink_filesink_recovery,
                 flink_keygroups_assignment, flink_keygroups_restore,
                 flink_watermark_minimum, flink_watermark_window,
-                flink_asyncio_segments, flink_asyncio_emission]
+                flink_asyncio_segments, flink_asyncio_emission,
+                flink_mailbox_wait_cycle, flink_mailbox_yield_resume]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

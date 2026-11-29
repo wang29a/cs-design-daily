@@ -503,6 +503,15 @@
       "source": "2026-11-28-flink-asyncio-watermark-order.md",
       "id": "2026-11-28-flink-asyncio-watermark-order",
       "insight": "把回调完成与允许输出分开：水位线把有限队列分成段，段内可以乱序，段间保留时间边界。"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Flink 队列满了，任务线程怎样等空位又不堵住回调",
+      "subtitle": "从容量为 1 的异步队列追踪投递、yield 与原调用返回",
+      "topic": "消息与流处理",
+      "source": "2026-11-29-flink-mailbox-cooperative-wait.md",
+      "id": "2026-11-29-flink-mailbox-cooperative-wait",
+      "insight": "让算子操作由任务线程串行推进，等待资源时在受控让出点执行能释放资源的待办，避开自己等自己的循环。"
     }
   ]
 }

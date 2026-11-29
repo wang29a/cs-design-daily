@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1238" viewBox="0 0 560 1238" role="img" aria-labelledby="title desc">
+<title id="title">同一线程，先释放资源再回来</title><desc id="desc">容量 1 · T 始终是任务线程 · Q 只递交结果</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1238" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">同一线程，先释放资源再回来</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">容量 1 · T 始终是任务线程 · Q 只递交结果</text>
+<rect x="32" y="112" width="496" height="148" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="148" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① T 处理 B，入队失败</text>
+<text x="49" y="194" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">业务队列只有 A，占用 1/1</text>
+<text x="49" y="239" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">B 仍在当前调用中，尚未发起查询</text>
+<rect x="32" y="310" width="496" height="148" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="346" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② T 在原调用内执行 yield</text>
+<text x="49" y="392" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">等待一封可执行 mail</text>
+<text x="49" y="437" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">Q 完成 A 后，投递 R_A 并唤醒 T</text>
+<rect x="32" y="508" width="496" height="148" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="544" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ T 执行 R_A，输出 A′</text>
+<text x="49" y="590" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">A 被移除，占用变为 0/1</text>
+<text x="49" y="635" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">没有换线程；B 的原调用仍未返回</text>
+<rect x="32" y="706" width="496" height="148" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="742" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ yield 返回，T 重试 B 入队</text>
+<text x="49" y="788" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">B 入队成功，占用重新为 1/1</text>
+<text x="49" y="833" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">此时才发起 B 的查询，然后返回</text>
+<rect x="32" y="904" width="496" height="148" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="940" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑤ Q 投递 R_B，T 再执行它</text>
+<text x="49" y="986" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">输出 B′，业务队列最终为空</text>
+<text x="49" y="1031" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">A′、B′ 各输出一次；片段结束</text>
+<path d="M 280 269 L 280 297" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 467 L 280 495" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 665 L 280 693" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 863 L 280 891" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="280" y="1105" fill="#18283b" font-size="21" font-weight="600" text-anchor="middle">等待条件必须重查，不是执行过 mail 就有空位。</text>
+<path d="M 32 1144 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1183" fill="#18283b" font-size="20" font-weight="400" text-anchor="middle">箭头：选定教学先后，不是线程切换记录。</text>
+<text x="280" y="1220" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">业务队列更新与输出，均由同一 T 完成。</text>
+</g>
+</svg>
