@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="880" viewBox="0 0 560 880" role="img" aria-labelledby="title desc">
+<title id="title">先承诺接收位置，再允许发送</title><desc id="desc">固定两个专属位置 · 普通数据块 · 教学模型</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="880" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">先承诺接收位置，再允许发送</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">固定两个专属位置 · 普通数据块 · 教学模型</text>
+<rect x="32" y="118" width="496" height="176" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="54" y="158" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">发送端 S：本通道的输出队列</text>
+<rect x="54" y="180" width="220" height="88" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="164.0" y="214" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">C 已就绪</text>
+<text x="164.0" y="245" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">留在发送侧等待</text>
+<rect x="292" y="180" width="214" height="88" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="399.0" y="214" fill="#a54426" font-size="23" font-weight="600" text-anchor="middle">可用 credit = 0</text>
+<text x="399.0" y="245" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">初始 2 已被花完</text>
+<path d="M 168 310 L 168 410" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="204" y="344" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">A、B 已发送</text>
+<text x="204" y="383" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">每块消耗 1 个额度</text>
+<rect x="32" y="430" width="496" height="226" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="54" y="470" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">接收端 R：两个位置都已有承诺</text>
+<rect x="54" y="492" width="220" height="94" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="164.0" y="526" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">位置 1 → A</text>
+<text x="164.0" y="557" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">容量 32 KiB</text>
+<rect x="292" y="492" width="214" height="94" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="399.0" y="526" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">位置 2 → B</text>
+<text x="399.0" y="557" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">容量 32 KiB</text>
+<text x="280" y="630" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">A、B 在途或已接收，均计为尚未回收</text>
+<text x="280" y="710" fill="#a54426" font-size="25" font-weight="650" text-anchor="middle">不能把同一个位置同时承诺给 C</text>
+<path d="M 32 751 H 528" stroke="#d9dfdc"/>
+<text x="280" y="792" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">绿箭头：数据传输；不是共享物理内存。</text>
+<text x="280" y="829" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">只有位置可复用，才可能产生新增额度。</text>
+<text x="280" y="862" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">无共享借入、无控制事件；不是运行追踪。</text>
+</g>
+</svg>

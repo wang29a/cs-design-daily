@@ -2708,6 +2708,54 @@ def flink_mailbox_yield_resume():
     d.save()
 
 
+def flink_credit_reserved_capacity():
+    d = Drawing('flink-credit-reserved-capacity', 880, '先承诺接收位置，再允许发送', '固定两个专属位置 · 普通数据块 · 教学模型')
+    d.rect(32,118,496,176,PEACH)
+    d.text(54,158,'发送端 S：本通道的输出队列',size=24,weight=650)
+    d.card(54,180,220,88,'C 已就绪','留在发送侧等待',size=24)
+    d.card(292,180,214,88,'可用 credit = 0','初始 2 已被花完',fill=PEACH,color=RUST,size=23)
+    d.arrow([(168,310),(168,410)],color='teal')
+    d.text(204,344,'A、B 已发送',size=24,weight=600)
+    d.text(204,383,'每块消耗 1 个额度',size=22,color=MUTED)
+    d.rect(32,430,496,226,GREEN)
+    d.text(54,470,'接收端 R：两个位置都已有承诺',size=24,weight=650)
+    d.card(54,492,220,94,'位置 1 → A','容量 32 KiB',fill=WHITE,size=24)
+    d.card(292,492,214,94,'位置 2 → B','容量 32 KiB',fill=WHITE,size=24)
+    d.text(280,630,'A、B 在途或已接收，均计为尚未回收',size=22,anchor='middle')
+    d.text(280,710,'不能把同一个位置同时承诺给 C',size=25,weight=650,color=RUST,anchor='middle')
+    d.rule(751)
+    d.text(280,792,'绿箭头：数据传输；不是共享物理内存。',size=21,anchor='middle')
+    d.text(280,829,'只有位置可复用，才可能产生新增额度。',size=21,color=MUTED,anchor='middle')
+    d.text(280,862,'无共享借入、无控制事件；不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def flink_credit_recycle_accounting():
+    d = Drawing('flink-credit-recycle-accounting', 1260, '回收空位与额度到账，是两步', '固定容量 2 · 每行 c + o + u = 2 · 教学先后')
+    stages=[
+        ('① 初始额度已到达 S','R 的两个位置都可承接数据',2,0,0,WHITE),
+        ('② S 发送 A','A 已占一份接收承诺，可以仍在途',1,1,0,GREEN),
+        ('③ S 发送 B，C 开始等额度','A、B 共占两份；额度已用尽',0,2,0,PEACH),
+        ('④ R 回收 A 的位置','新位置可用；+1 通知尚未到达 S',0,1,1,WHITE),
+        ('⑤ +1 额度到达 S','B 仍未回收；S 得到一次发送资格',1,1,0,GREEN),
+        ('⑥ S 发送 C，额度又归零','B、C 各占一份接收承诺',0,2,0,GREEN),
+        ('⑦ B、C 回收，通知全部到账','片段结束，两个位置可再承接数据',2,0,0,GREEN),
+    ]
+    for i,(title,detail,c,o,u,fill) in enumerate(stages):
+        y=112+i*142
+        d.rect(32,y,496,116,fill)
+        d.text(49,y+30,title,size=24,weight=650)
+        d.text(49,y+66,detail,size=21,color=MUTED)
+        d.text(280,y+100,f'c = {c}          o = {o}          u = {u}',size=24,weight=650,anchor='middle')
+        if i<6:d.arrow([(280,y+120),(280,y+136)],color='teal')
+    d.rule(1106)
+    d.text(48,1142,'c：发送端 S 可花的额度',size=22)
+    d.text(48,1177,'o：已发送、接收位置尚未回收的块数',size=22)
+    d.text(48,1212,'u：已回收、但新额度尚未到达 S 的位置数',size=21)
+    d.text(280,1245,'u 包含通知待发送与在途；不是抓包结果。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2760,7 +2808,8 @@ def main():
                 flink_keygroups_assignment, flink_keygroups_restore,
                 flink_watermark_minimum, flink_watermark_window,
                 flink_asyncio_segments, flink_asyncio_emission,
-                flink_mailbox_wait_cycle, flink_mailbox_yield_resume]
+                flink_mailbox_wait_cycle, flink_mailbox_yield_resume,
+                flink_credit_reserved_capacity, flink_credit_recycle_accounting]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

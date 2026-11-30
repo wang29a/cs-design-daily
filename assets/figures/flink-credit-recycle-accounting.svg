@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1260" viewBox="0 0 560 1260" role="img" aria-labelledby="title desc">
+<title id="title">回收空位与额度到账，是两步</title><desc id="desc">固定容量 2 · 每行 c + o + u = 2 · 教学先后</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1260" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">回收空位与额度到账，是两步</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">固定容量 2 · 每行 c + o + u = 2 · 教学先后</text>
+<rect x="32" y="112" width="496" height="116" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="142" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① 初始额度已到达 S</text>
+<text x="49" y="178" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">R 的两个位置都可承接数据</text>
+<text x="280" y="212" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 2          o = 0          u = 0</text>
+<path d="M 280 232 L 280 248" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="254" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="284" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② S 发送 A</text>
+<text x="49" y="320" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">A 已占一份接收承诺，可以仍在途</text>
+<text x="280" y="354" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 1          o = 1          u = 0</text>
+<path d="M 280 374 L 280 390" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="396" width="496" height="116" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="426" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ S 发送 B，C 开始等额度</text>
+<text x="49" y="462" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">A、B 共占两份；额度已用尽</text>
+<text x="280" y="496" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 0          o = 2          u = 0</text>
+<path d="M 280 516 L 280 532" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="538" width="496" height="116" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="568" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ R 回收 A 的位置</text>
+<text x="49" y="604" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">新位置可用；+1 通知尚未到达 S</text>
+<text x="280" y="638" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 0          o = 1          u = 1</text>
+<path d="M 280 658 L 280 674" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="680" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="710" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑤ +1 额度到达 S</text>
+<text x="49" y="746" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">B 仍未回收；S 得到一次发送资格</text>
+<text x="280" y="780" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 1          o = 1          u = 0</text>
+<path d="M 280 800 L 280 816" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="822" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="852" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑥ S 发送 C，额度又归零</text>
+<text x="49" y="888" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">B、C 各占一份接收承诺</text>
+<text x="280" y="922" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 0          o = 2          u = 0</text>
+<path d="M 280 942 L 280 958" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="964" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="49" y="994" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑦ B、C 回收，通知全部到账</text>
+<text x="49" y="1030" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">片段结束，两个位置可再承接数据</text>
+<text x="280" y="1064" fill="#18283b" font-size="24" font-weight="650" text-anchor="middle">c = 2          o = 0          u = 0</text>
+<path d="M 32 1106 H 528" stroke="#d9dfdc"/>
+<text x="48" y="1142" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">c：发送端 S 可花的额度</text>
+<text x="48" y="1177" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">o：已发送、接收位置尚未回收的块数</text>
+<text x="48" y="1212" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">u：已回收、但新额度尚未到达 S 的位置数</text>
+<text x="280" y="1245" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">u 包含通知待发送与在途；不是抓包结果。</text>
+</g>
+</svg>

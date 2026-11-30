@@ -512,6 +512,15 @@
       "source": "2026-11-29-flink-mailbox-cooperative-wait.md",
       "id": "2026-11-29-flink-mailbox-cooperative-wait",
       "insight": "让算子操作由任务线程串行推进，等待资源时在受控让出点执行能释放资源的待办，避开自己等自己的循环。"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Flink 下游处理变慢，远端发送者怎样知道该停下",
+      "subtitle": "用三个网络数据块追踪接收承诺、额度通知与空间回收",
+      "topic": "消息与流处理",
+      "source": "2026-11-30-flink-network-credit-backpressure.md",
+      "id": "2026-11-30-flink-network-credit-backpressure",
+      "insight": "把已保留的接收空间变成按通道分配的发送许可，在途数据也占承诺，空间回收与通知到账后才重新授予额度。"
     }
   ]
 }
