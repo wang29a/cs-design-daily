@@ -2756,6 +2756,51 @@ def flink_credit_recycle_accounting():
     d.save()
 
 
+def flink_incremental_file_sets():
+    d = Drawing('flink-incremental-file-sets', 1050, '文件清单完整，重复内容不重传', '框内是引用清单 · F1、F2 在远端各只存一份')
+    d.rect(32,112,496,234,WHITE)
+    d.text(54,151,'C21：源位置 102 · 恢复信息 M21',size=24,weight=650)
+    d.card(54,173,216,98,'引用 F1','键 3 = 10',size=24)
+    d.card(290,173,216,98,'引用 F2','键 9 = 25',size=24)
+    d.text(280,319,'首次上传 F1、F2；本轮完整成功',size=23,anchor='middle')
+    d.arrow([(102,361),(102,406)],color='teal')
+    d.text(144,392,'输入 102：给键 9 加 3',size=23)
+    d.rect(32,430,496,406,GREEN)
+    d.text(54,471,'C22：源位置 103 · 恢复信息 M22',size=24,weight=650)
+    d.card(54,496,216,103,'复用引用 F1','键 3 = 10',size=23)
+    d.card(290,496,216,103,'复用引用 F2','键 9 = 25（旧）',size=23)
+    d.card(54,622,452,98,'新增引用 F3','键 9 = 28（新版本遮住旧值）',fill=PEACH,size=24)
+    d.text(280,763,'SST 内容新增仅 F3；本轮非 SST 另存',size=23,weight=600,anchor='middle')
+    d.text(280,808,'完整 SST 集合仍是 F1、F2、F3',size=24,anchor='middle')
+    d.text(280,896,'恢复 C22：键 3 = 10，键 9 = 28',size=25,weight=650,anchor='middle')
+    d.rule(937)
+    d.text(280,976,'M21、M22 是恢复信息集合的教学代号。',size=21,anchor='middle')
+    d.text(280,1010,'箭头：选定状态演化；不是上传追踪。',size=21,color=MUTED,anchor='middle')
+    d.text(280,1039,'复用的是文件依赖，不是逐笔业务补丁。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def flink_incremental_retention():
+    d = Drawing('flink-incremental-retention', 1120, '创建者退役，不代表共享文件可删', '普通保留策略：最近两轮已完成检查点 · 教学模型')
+    stages=[
+        (112,'① 保留 C21、C22','C21 → F1、F2','C22 → F1、F2、F3','F1、F2 被两轮使用；F3 被 C22 使用',WHITE),
+        (406,'② C23 完成，C21 退役','C22 → F1、F2、F3','C23 → G（合并后的完整 SST）','旧文件仍由 C22 保护，不能删除',PEACH),
+        (700,'③ C24 完成，C22 退役','C23 → G；C24 → G','G 继续保留，C24 复用它','F1、F2、F3 才具备回收条件',GREEN),
+    ]
+    for y,title,line1,line2,detail,fill in stages:
+        d.rect(32,y,496,236,fill)
+        d.text(52,y+40,title,size=25,weight=650)
+        d.text(52,y+96,line1,size=24)
+        d.text(52,y+150,line2,size=23)
+        d.text(280,y+208,detail,size=22,weight=600,anchor='middle')
+    for y in (348,642):d.arrow([(280,y+12),(280,y+45)],color='teal')
+    d.text(280,980,'C22 后无新输入；G 仍表示 3=10、9=28',size=22,anchor='middle')
+    d.rule(1015)
+    d.text(280,1053,'箭头：完成后的选定先后；不是删除时序。',size=21,anchor='middle')
+    d.text(280,1088,'无其他持有者；可回收不等于立即物理删除。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2809,7 +2854,8 @@ def main():
                 flink_watermark_minimum, flink_watermark_window,
                 flink_asyncio_segments, flink_asyncio_emission,
                 flink_mailbox_wait_cycle, flink_mailbox_yield_resume,
-                flink_credit_reserved_capacity, flink_credit_recycle_accounting]
+                flink_credit_reserved_capacity, flink_credit_recycle_accounting,
+                flink_incremental_file_sets, flink_incremental_retention]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

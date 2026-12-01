@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1050" viewBox="0 0 560 1050" role="img" aria-labelledby="title desc">
+<title id="title">文件清单完整，重复内容不重传</title><desc id="desc">框内是引用清单 · F1、F2 在远端各只存一份</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1050" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">文件清单完整，重复内容不重传</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">框内是引用清单 · F1、F2 在远端各只存一份</text>
+<rect x="32" y="112" width="496" height="234" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="54" y="151" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">C21：源位置 102 · 恢复信息 M21</text>
+<rect x="54" y="173" width="216" height="98" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="162.0" y="207" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">引用 F1</text>
+<text x="162.0" y="238" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">键 3 = 10</text>
+<rect x="290" y="173" width="216" height="98" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="398.0" y="207" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">引用 F2</text>
+<text x="398.0" y="238" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">键 9 = 25</text>
+<text x="280" y="319" fill="#18283b" font-size="23" font-weight="400" text-anchor="middle">首次上传 F1、F2；本轮完整成功</text>
+<path d="M 102 361 L 102 406" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="144" y="392" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">输入 102：给键 9 加 3</text>
+<rect x="32" y="430" width="496" height="406" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="54" y="471" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">C22：源位置 103 · 恢复信息 M22</text>
+<rect x="54" y="496" width="216" height="103" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="162.0" y="530" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">复用引用 F1</text>
+<text x="162.0" y="561" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">键 3 = 10</text>
+<rect x="290" y="496" width="216" height="103" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="398.0" y="530" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">复用引用 F2</text>
+<text x="398.0" y="561" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">键 9 = 25（旧）</text>
+<rect x="54" y="622" width="452" height="98" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="656" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">新增引用 F3</text>
+<text x="280.0" y="687" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">键 9 = 28（新版本遮住旧值）</text>
+<text x="280" y="763" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">SST 内容新增仅 F3；本轮非 SST 另存</text>
+<text x="280" y="808" fill="#18283b" font-size="24" font-weight="400" text-anchor="middle">完整 SST 集合仍是 F1、F2、F3</text>
+<text x="280" y="896" fill="#18283b" font-size="25" font-weight="650" text-anchor="middle">恢复 C22：键 3 = 10，键 9 = 28</text>
+<path d="M 32 937 H 528" stroke="#d9dfdc"/>
+<text x="280" y="976" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">M21、M22 是恢复信息集合的教学代号。</text>
+<text x="280" y="1010" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">箭头：选定状态演化；不是上传追踪。</text>
+<text x="280" y="1039" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">复用的是文件依赖，不是逐笔业务补丁。</text>
+</g>
+</svg>

@@ -521,6 +521,15 @@
       "source": "2026-11-30-flink-network-credit-backpressure.md",
       "id": "2026-11-30-flink-network-credit-backpressure",
       "insight": "把已保留的接收空间变成按通道分配的发送许可，在途数据也占承诺，空间回收与通知到账后才重新授予额度。"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Flink 的检查点怎样复用旧文件，又恢复完整状态",
+      "subtitle": "从两笔按键状态追踪完整引用、增量上传与旧文件回收",
+      "topic": "消息与流处理",
+      "source": "2026-12-01-flink-incremental-shared-files.md",
+      "id": "2026-12-01-flink-incremental-shared-files",
+      "insight": "用完整文件引用描述恢复版本，只传尚未可靠复用的内容，再让所有仍保留的检查点共同约束共享文件的回收。"
     }
   ]
 }
