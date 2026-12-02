@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1070" viewBox="0 0 560 1070" role="img" aria-labelledby="title desc">
+<title id="title">恢复旧字节，不会重开有效期</title><desc id="desc">同一 10 秒策略 · 不返回过期值</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1070" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">恢复旧字节，不会重开有效期</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">同一 10 秒策略 · 不返回过期值</text>
+<rect x="32" y="112" width="496" height="150" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="149" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">① 已完成 C31 → 文件 F</text>
+<text x="50" y="195" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">键 9：用户值 28，时间戳 1000</text>
+<text x="50" y="241" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">到期边界 11000，随旧表示一起可推导</text>
+<rect x="32" y="312" width="496" height="150" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="349" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">② t=15000：恢复保存的表示</text>
+<text x="50" y="395" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">仍是 (28, 1000)</text>
+<text x="50" y="441" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">没有把时间戳改成恢复时刻</text>
+<rect x="32" y="512" width="496" height="150" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="549" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">③ t=15000：调用 value()</text>
+<text x="50" y="595" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">11000 &lt;= 15000，已经过期</text>
+<text x="50" y="641" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">调用底层 clear；返回 null</text>
+<rect x="32" y="712" width="496" height="150" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="749" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">④ t=16000：输入增量 3</text>
+<text x="50" y="795" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">空值按 0 算：0 + 3 = 3</text>
+<text x="50" y="841" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">写入 (3, 16000)；新边界 26000</text>
+<path d="M 280 273 L 280 301" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 473 L 280 501" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 673 L 280 701" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="280" y="915" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">在线 clear，不会自动改写旧检查点 C31</text>
+<path d="M 32 952 H 528" stroke="#d9dfdc"/>
+<text x="280" y="991" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">C31 仍保留时，它的文件依赖仍需保护。</text>
+<text x="280" y="1026" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">箭头：教学先后；不是实际调用追踪。</text>
+<text x="280" y="1056" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">时间单位：毫秒；新输出为 3，不是 31。</text>
+</g>
+</svg>

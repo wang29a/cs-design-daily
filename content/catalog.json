@@ -530,6 +530,15 @@
       "source": "2026-12-01-flink-incremental-shared-files.md",
       "id": "2026-12-01-flink-incremental-shared-files",
       "insight": "用完整文件引用描述恢复版本，只传尚未可靠复用的内容，再让所有仍保留的检查点共同约束共享文件的回收。"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Flink 状态过期了，为什么磁盘和检查点里还可能留着它",
+      "subtitle": "沿十秒状态追踪读取判断、恢复时间戳与旧文件回收",
+      "topic": "消息与流处理",
+      "source": "2026-12-02-flink-state-ttl-visibility-cleanup.md",
+      "id": "2026-12-02-flink-state-ttl-visibility-cleanup",
+      "insight": "让读取依据保存的时间戳和当前策略判断资格，把不返回过期值与后台清理、检查点文件回收分别兑现。"
     }
   ]
 }

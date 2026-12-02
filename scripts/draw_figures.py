@@ -2801,6 +2801,49 @@ def flink_incremental_retention():
     d.save()
 
 
+def flink_ttl_visibility():
+    d = Drawing('flink-ttl-visibility', 1108, '资格到期，不要求文件同时删除', '键 9 · TTL 10000 ms · 读取不续期')
+    stages=[
+        (112,'① t=1000：写入 28','保存表示 (28, 1000)','随后进入 SST 文件 F',GREEN),
+        (322,'② t=9000：读取返回 28','时间戳仍为 1000，不续期','到期边界仍是 11000',GREEN),
+        (532,'③ t=11000：读取资格失效','1000 + 10000 <= 11000','此处没有实际读取，也没有后台清理',PEACH),
+        (742,'④ t=12000：拍摄 C31','F 中仍可能保存 (28, 1000)','增量检查点不逐项过滤 TTL；随后完成',WHITE),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,156,fill)
+        d.text(50,y+37,title,size=25,weight=650)
+        d.text(50,y+86,state,size=24)
+        d.text(50,y+134,detail,size=22,color=MUTED)
+    for y in (268,478,688):d.arrow([(280,y+12),(280,y+42)],color='teal')
+    d.text(280,957,'同一份旧表示，可以仍存在却已不能返回',size=23,weight=600,anchor='middle')
+    d.rule(994)
+    d.text(280,1035,'关闭默认后台清理，且未另配显式策略。',size=21,anchor='middle')
+    d.text(280,1072,'箭头：教学先后；单位毫秒，不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def flink_ttl_restore():
+    d = Drawing('flink-ttl-restore', 1070, '恢复旧字节，不会重开有效期', '同一 10 秒策略 · 不返回过期值')
+    stages=[
+        (112,'① 已完成 C31 → 文件 F','键 9：用户值 28，时间戳 1000','到期边界 11000，随旧表示一起可推导',WHITE),
+        (312,'② t=15000：恢复保存的表示','仍是 (28, 1000)','没有把时间戳改成恢复时刻',WHITE),
+        (512,'③ t=15000：调用 value()','11000 <= 15000，已经过期','调用底层 clear；返回 null',PEACH),
+        (712,'④ t=16000：输入增量 3','空值按 0 算：0 + 3 = 3','写入 (3, 16000)；新边界 26000',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,150,fill)
+        d.text(50,y+37,title,size=25,weight=650)
+        d.text(50,y+83,state,size=23)
+        d.text(50,y+129,detail,size=22,color=MUTED)
+    for y in (262,462,662):d.arrow([(280,y+11),(280,y+39)],color='teal')
+    d.text(280,915,'在线 clear，不会自动改写旧检查点 C31',size=23,weight=600,anchor='middle')
+    d.rule(952)
+    d.text(280,991,'C31 仍保留时，它的文件依赖仍需保护。',size=21,anchor='middle')
+    d.text(280,1026,'箭头：教学先后；不是实际调用追踪。',size=21,color=MUTED,anchor='middle')
+    d.text(280,1056,'时间单位：毫秒；新输出为 3，不是 31。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2855,7 +2898,8 @@ def main():
                 flink_asyncio_segments, flink_asyncio_emission,
                 flink_mailbox_wait_cycle, flink_mailbox_yield_resume,
                 flink_credit_reserved_capacity, flink_credit_recycle_accounting,
-                flink_incremental_file_sets, flink_incremental_retention]
+                flink_incremental_file_sets, flink_incremental_retention,
+                flink_ttl_visibility, flink_ttl_restore]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
