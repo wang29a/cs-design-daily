@@ -2844,6 +2844,48 @@ def flink_ttl_restore():
     d.save()
 
 
+def etcd_leader_unknown_commit():
+    d = Drawing('etcd-leader-unknown-commit', 1044, 'A 已回成功，B 还不知道提交', '固定投票成员 A、B、C · 共同前缀到 10 / 任期 5')
+    members=[
+        (112,'A：已回成功，随后停止','日志末尾：11 / 任期 5','已知提交 11 · 已应用 11','键 /workers = 3',PEACH),
+        (420,'B：已经保存 11，尚未获知提交','日志末尾：11 / 任期 5','已知提交 10 · 已应用 10','键 /workers = 2',PEACH),
+        (676,'C：尚未收到 11','日志末尾：10 / 任期 5','已知提交 10 · 已应用 10','键 /workers = 2',WHITE),
+    ]
+    for y,title,log,progress,state,fill in members:
+        d.rect(32,y,496,210,fill)
+        d.text(50,y+39,title,size=24,weight=650)
+        d.text(50,y+93,log,size=24)
+        d.text(50,y+144,progress,size=23)
+        d.text(50,y+187,state,size=23,weight=600)
+    d.arrow([(124,334),(124,405)],color='rust',dash=True)
+    d.text(159,376,'A → B：提交通知未送达',size=23,color=RUST)
+    d.text(280,941,'三个框：同一故障边界上的成员状态',size=23,weight=600,anchor='middle')
+    d.rule(978)
+    d.text(280,1018,'11 是 Put；箭头是选定消息，不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_leader_noop_prefix():
+    d = Drawing('etcd-leader-noop-prefix', 1172, '空条目提交，旧前缀一起确定', '任期 6 · 多数为 2 票 · 无其他提议与租约操作')
+    stages=[
+        (112,'① B 成为任期 6 的领导者','保留旧条目：11 / 任期 5 / Put','B 已知提交仍为 10，键仍为 2',WHITE),
+        (350,'② B 追加空条目 N','N：12 / 任期 6 / 业务载荷为空','它占日志位置，仍需保存与复制',WHITE),
+        (588,'③ C 补齐 11、12，确认复制','B、C 两票覆盖 12；12 属于当前任期','B 的提交位置：10 → 12',GREEN),
+        (826,'④ 按提交前缀依次应用','先执行 11：键变 3；再处理 N','C 得知提交后也应用；两者均到 12',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,172,fill)
+        d.text(50,y+39,title,size=25,weight=650)
+        d.text(50,y+96,state,size=22)
+        d.text(50,y+148,detail,size=22,color=MUTED)
+    for y in (284,522,760):d.arrow([(280,y+13),(280,y+50)],color='teal')
+    d.text(280,1052,'终点：B、C 的 /workers = 3；A 仍停止',size=23,weight=600,anchor='middle')
+    d.rule(1088)
+    d.text(280,1127,'箭头：教学先后；省略实际探测、重传细节。',size=20,anchor='middle')
+    d.text(280,1157,'空的是载荷；Raft 索引不等于键值 revision。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2899,7 +2941,8 @@ def main():
                 flink_mailbox_wait_cycle, flink_mailbox_yield_resume,
                 flink_credit_reserved_capacity, flink_credit_recycle_accounting,
                 flink_incremental_file_sets, flink_incremental_retention,
-                flink_ttl_visibility, flink_ttl_restore]
+                flink_ttl_visibility, flink_ttl_restore,
+                etcd_leader_unknown_commit, etcd_leader_noop_prefix]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

@@ -539,6 +539,15 @@
       "source": "2026-12-02-flink-state-ttl-visibility-cleanup.md",
       "id": "2026-12-02-flink-state-ttl-visibility-cleanup",
       "insight": "让读取依据保存的时间戳和当前策略判断资格，把不返回过期值与后台清理、检查点文件回收分别兑现。"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "etcd 刚换了领导者，为什么先追加一条空日志",
+      "subtitle": "从三台机器追踪旧写入、提交知识与当前任期的空条目",
+      "topic": "分布式系统",
+      "source": "2026-12-03-etcd-leader-noop-commit.md",
+      "id": "2026-12-03-etcd-leader-noop-commit",
+      "insight": "让当前任期的空条目走正常复制与提交路径，以一个可确认的新目标确定旧前缀，不必等待旧领导者或下一笔业务。"
     }
   ]
 }

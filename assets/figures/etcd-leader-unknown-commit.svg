@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1044" viewBox="0 0 560 1044" role="img" aria-labelledby="title desc">
+<title id="title">A 已回成功，B 还不知道提交</title><desc id="desc">固定投票成员 A、B、C · 共同前缀到 10 / 任期 5</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1044" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">A 已回成功，B 还不知道提交</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">固定投票成员 A、B、C · 共同前缀到 10 / 任期 5</text>
+<rect x="32" y="112" width="496" height="210" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="151" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">A：已回成功，随后停止</text>
+<text x="50" y="205" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">日志末尾：11 / 任期 5</text>
+<text x="50" y="256" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 11 · 已应用 11</text>
+<text x="50" y="299" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">键 /workers = 3</text>
+<rect x="32" y="420" width="496" height="210" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="459" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">B：已经保存 11，尚未获知提交</text>
+<text x="50" y="513" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">日志末尾：11 / 任期 5</text>
+<text x="50" y="564" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 10 · 已应用 10</text>
+<text x="50" y="607" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">键 /workers = 2</text>
+<rect x="32" y="676" width="496" height="210" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="715" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">C：尚未收到 11</text>
+<text x="50" y="769" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">日志末尾：10 / 任期 5</text>
+<text x="50" y="820" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 10 · 已应用 10</text>
+<text x="50" y="863" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">键 /workers = 2</text>
+<path d="M 124 334 L 124 405" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)" stroke-dasharray="7 5"/>
+<text x="159" y="376" fill="#a54426" font-size="23" font-weight="400" text-anchor="start">A → B：提交通知未送达</text>
+<text x="280" y="941" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">三个框：同一故障边界上的成员状态</text>
+<path d="M 32 978 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1018" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">11 是 Put；箭头是选定消息，不是运行追踪。</text>
+</g>
+</svg>

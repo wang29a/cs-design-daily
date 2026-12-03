@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1172" viewBox="0 0 560 1172" role="img" aria-labelledby="title desc">
+<title id="title">空条目提交，旧前缀一起确定</title><desc id="desc">任期 6 · 多数为 2 票 · 无其他提议与租约操作</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1172" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">空条目提交，旧前缀一起确定</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">任期 6 · 多数为 2 票 · 无其他提议与租约操作</text>
+<rect x="32" y="112" width="496" height="172" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="151" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">① B 成为任期 6 的领导者</text>
+<text x="50" y="208" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">保留旧条目：11 / 任期 5 / Put</text>
+<text x="50" y="260" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">B 已知提交仍为 10，键仍为 2</text>
+<rect x="32" y="350" width="496" height="172" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="389" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">② B 追加空条目 N</text>
+<text x="50" y="446" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">N：12 / 任期 6 / 业务载荷为空</text>
+<text x="50" y="498" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">它占日志位置，仍需保存与复制</text>
+<rect x="32" y="588" width="496" height="172" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="627" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">③ C 补齐 11、12，确认复制</text>
+<text x="50" y="684" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">B、C 两票覆盖 12；12 属于当前任期</text>
+<text x="50" y="736" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">B 的提交位置：10 → 12</text>
+<rect x="32" y="826" width="496" height="172" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="865" fill="#18283b" font-size="25" font-weight="650" text-anchor="start">④ 按提交前缀依次应用</text>
+<text x="50" y="922" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">先执行 11：键变 3；再处理 N</text>
+<text x="50" y="974" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">C 得知提交后也应用；两者均到 12</text>
+<path d="M 280 297 L 280 334" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 535 L 280 572" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 773 L 280 810" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="280" y="1052" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">终点：B、C 的 /workers = 3；A 仍停止</text>
+<path d="M 32 1088 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1127" fill="#18283b" font-size="20" font-weight="400" text-anchor="middle">箭头：教学先后；省略实际探测、重传细节。</text>
+<text x="280" y="1157" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">空的是载荷；Raft 索引不等于键值 revision。</text>
+</g>
+</svg>
