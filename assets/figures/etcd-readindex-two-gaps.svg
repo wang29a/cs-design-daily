@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1140" viewBox="0 0 560 1140" role="img" aria-labelledby="title desc">
+<title id="title">写入已成功，两种读取缺口</title><desc id="desc">三个固定投票成员 · 多数为 2 · 键 /workers</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1140" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">写入已成功，两种读取缺口</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">三个固定投票成员 · 多数为 2 · 键 /workers</text>
+<rect x="32" y="112" width="496" height="210" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="151" fill="#18283b" font-size="23" font-weight="650" text-anchor="start">C：新领导者 / 任期 7</text>
+<text x="50" y="204" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">日志到 14：13 空条目、14 Put</text>
+<text x="50" y="255" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 14 · 已应用 14</text>
+<text x="50" y="299" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">值 = 4；Put 已回复成功</text>
+<rect x="32" y="420" width="496" height="210" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="459" fill="#18283b" font-size="23" font-weight="650" text-anchor="start">A：跟随者 / 任期 7 / R2 到达</text>
+<text x="50" y="512" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">日志到 14：13 空条目、14 Put</text>
+<text x="50" y="563" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 14 · 已应用 12</text>
+<text x="50" y="607" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">值 = 3；本地应用尚未追上</text>
+<rect x="32" y="780" width="496" height="210" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="819" fill="#18283b" font-size="23" font-weight="650" text-anchor="start">B：旧领导者 / 任期 6 / R1 到达</text>
+<text x="50" y="872" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">日志仍只到 12</text>
+<text x="50" y="923" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已知提交 12 · 已应用 12</text>
+<text x="50" y="967" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">值 = 3；尚未处理失效检测</text>
+<path d="M 100 334 L 100 406" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 126 406 L 126 334" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="158" y="375" fill="#287467" font-size="24" font-weight="400" text-anchor="start">C ↔ A：仍可通信</text>
+<path d="M 32 697 H 528" stroke="#d9dfdc"/>
+<text x="280" y="741" fill="#a54426" font-size="24" font-weight="400" text-anchor="middle">网络隔离：B 不能联系 A、C</text>
+<text x="280" y="1040" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">R1、R2 均在 Put 成功回复后发起</text>
+<path d="M 32 1072 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1107" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">同一边界的状态；箭头为通信关系。</text>
+</g>
+</svg>

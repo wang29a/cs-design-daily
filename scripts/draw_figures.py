@@ -2886,6 +2886,50 @@ def etcd_leader_noop_prefix():
     d.save()
 
 
+def etcd_readindex_two_gaps():
+    d = Drawing('etcd-readindex-two-gaps', 1140, '写入已成功，两种读取缺口', '三个固定投票成员 · 多数为 2 · 键 /workers')
+    for y,title,log,progress,state,fill in [
+        (112,'C：新领导者 / 任期 7','日志到 14：13 空条目、14 Put','已知提交 14 · 已应用 14','值 = 4；Put 已回复成功',GREEN),
+        (420,'A：跟随者 / 任期 7 / R2 到达','日志到 14：13 空条目、14 Put','已知提交 14 · 已应用 12','值 = 3；本地应用尚未追上',PEACH),
+        (780,'B：旧领导者 / 任期 6 / R1 到达','日志仍只到 12','已知提交 12 · 已应用 12','值 = 3；尚未处理失效检测',PEACH),
+    ]:
+        d.rect(32,y,496,210,fill)
+        d.text(50,y+39,title,size=23,weight=650)
+        d.text(50,y+92,log,size=23)
+        d.text(50,y+143,progress,size=23)
+        d.text(50,y+187,state,size=23,weight=600)
+    d.arrow([(100,334),(100,406)],color='teal')
+    d.arrow([(126,406),(126,334)],color='teal')
+    d.text(158,375,'C ↔ A：仍可通信',size=24,color=TEAL)
+    d.rule(697)
+    d.text(280,741,'网络隔离：B 不能联系 A、C',size=24,color=RUST,anchor='middle')
+    d.text(280,1040,'R1、R2 均在 Put 成功回复后发起',size=23,weight=600,anchor='middle')
+    d.rule(1072)
+    d.text(280,1107,'同一边界的状态；箭头为通信关系。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_readindex_apply_gate():
+    d = Drawing('etcd-readindex-apply-gate', 1512, '多数确认后，还要等本地应用', 'R2 到跟随者 A · r 为读取下界 · a 为应用索引')
+    stages=[
+        (112,'① A → C：ReadIndex(q)','A 的 a = 12，键仍为 3','q 关联本轮请求；C 是任期 7 领导者',WHITE),
+        (340,'② C → A：携带 q 的心跳','当前任期已有提交；记录 r = 14','C 也向 B 广播，但 B 的回应不可达',WHITE),
+        (568,'③ A → C：回应同一个 q','A 的确认 + C 自身 = 2 票','回应心跳，不代表 A 已应用到 14',GREEN),
+        (796,'④ C → A：ReadIndexResp','匹配 q；读取下界 r = 14','a = 12 < 14：仍不能执行 Range',PEACH),
+        (1024,'⑤ A：应用 13，再应用 14','13 空条目；14 Put workers=4','a = 14；键变为 4；满足 a >= r',GREEN),
+        (1252,'⑥ A：本地 Range → 返回 4','不为本次读取追加日志 15','R1 在 B 上得不到多数，不能返回 3',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=23)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734,962,1190):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1450)
+    d.text(280,1488,'箭头：选定教学先后；不是实际消息追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2942,7 +2986,8 @@ def main():
                 flink_credit_reserved_capacity, flink_credit_recycle_accounting,
                 flink_incremental_file_sets, flink_incremental_retention,
                 flink_ttl_visibility, flink_ttl_restore,
-                etcd_leader_unknown_commit, etcd_leader_noop_prefix]
+                etcd_leader_unknown_commit, etcd_leader_noop_prefix,
+                etcd_readindex_two_gaps, etcd_readindex_apply_gate]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

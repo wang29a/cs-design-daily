@@ -548,6 +548,15 @@
       "source": "2026-12-03-etcd-leader-noop-commit.md",
       "id": "2026-12-03-etcd-leader-noop-commit",
       "insight": "让当前任期的空条目走正常复制与提交路径，以一个可确认的新目标确定旧前缀，不必等待旧领导者或下一笔业务。"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "etcd 读取不改数据，为什么仍要联系多数成员",
+      "subtitle": "用一笔成功写入追踪领导资格确认与本地应用等待",
+      "topic": "分布式系统",
+      "source": "2026-12-04-etcd-readindex-apply-gate.md",
+      "id": "2026-12-04-etcd-readindex-apply-gate",
+      "insight": "读取无需为自己新增持久日志，但必须先取得本轮有效的提交下界，再等本地状态应用覆盖它，才能把多数派依据兑现为返回值。"
     }
   ]
 }
