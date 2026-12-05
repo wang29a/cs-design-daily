@@ -557,6 +557,15 @@
       "source": "2026-12-04-etcd-readindex-apply-gate.md",
       "id": "2026-12-04-etcd-readindex-apply-gate",
       "insight": "读取无需为自己新增持久日志，但必须先取得本轮有效的提交下界，再等本地状态应用覆盖它，才能把多数派依据兑现为返回值。"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "etcd 怎样防止两个控制器的修改互相覆盖",
+      "subtitle": "从两次增量追踪版本条件、原子分支与失败后的重算",
+      "topic": "分布式系统",
+      "source": "2026-12-05-etcd-txn-conditional-update.md",
+      "id": "2026-12-05-etcd-txn-conditional-update",
+      "insight": "把候选结果与它依赖的键版本一起提交，让比较和分支在同一次状态机操作中完成，冲突时保留业务意图、更新观察并重算。"
     }
   ]
 }

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1320" viewBox="0 0 560 1320" role="img" aria-labelledby="title desc">
+<title id="title">比较与分支一起接受，失败重算</title><desc id="desc">条件事务方案 · m：键修改修订 · R：全局修订</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1320" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">比较与分支一起接受，失败重算</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">条件事务方案 · m：键修改修订 · R：全局修订</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① 同一起点：值 4、m = 21</text>
+<text x="50" y="204" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">P 准备 5；Q 准备 6；R = 21</text>
+<text x="50" y="253" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">两者都要求 m = 21 才执行 Put</text>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② P 的事务：比较 + Then</text>
+<text x="50" y="432" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">21 = 21 → Put 5 → Succeeded=true</text>
+<text x="50" y="481" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">值 = 5，m = 22，R = 22</text>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ Q 的事务：比较 + Else</text>
+<text x="50" y="660" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">22 ≠ 21 → Get → Succeeded=false</text>
+<text x="50" y="709" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">返回值 5、m = 22；R 仍为 22</text>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ Q：保留意图，重新计算</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">仍需增加 2：5 + 2 = 7</text>
+<text x="50" y="937" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">新请求：要求 m = 22 才 Put 7</text>
+<rect x="32" y="1024" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1062" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑤ Q 新事务：比较 + Then</text>
+<text x="50" y="1116" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">22 = 22 → Put 7 → Succeeded=true</text>
+<text x="50" y="1165" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">终点：值 = 7，m = 23，R = 23</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 518 L 280 553" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 746 L 280 781" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 974 L 280 1009" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 32 1232 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1268" fill="#18283b" font-size="22" font-weight="600" text-anchor="middle">比较与分支之间，不插入其他状态修改。</text>
+<text x="280" y="1301" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">箭头：应用与客户端重算的选定教学先后。</text>
+</g>
+</svg>

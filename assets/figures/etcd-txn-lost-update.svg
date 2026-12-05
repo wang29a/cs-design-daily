@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1080" viewBox="0 0 560 1080" role="img" aria-labelledby="title desc">
+<title id="title">每次读写都正确，仍会丢更新</title><desc id="desc">无条件方案 · m：键修改修订 · R：全局修订</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1080" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">每次读写都正确，仍会丢更新</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">无条件方案 · m：键修改修订 · R：全局修订</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① 共同起点：/workers = 4</text>
+<text x="50" y="204" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">m = 21，R = 21</text>
+<text x="50" y="253" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">业务意图：P 增加 1；Q 增加 2</text>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② P、Q 各自 Get，再计算</text>
+<text x="50" y="432" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">两者都读到值 4、m = 21</text>
+<text x="50" y="481" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 准备 5；Q 准备 6；尚未写入</text>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ P 无条件 Put 5，成功</text>
+<text x="50" y="660" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">值 = 5，m = 22，R = 22</text>
+<text x="50" y="709" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 的增加 1 已经生效</text>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ Q 无条件 Put 6，成功</text>
+<text x="50" y="888" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">值 = 6，m = 23，R = 23</text>
+<text x="50" y="937" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">Q 仍用旧计算；应累计到 7 的意图丢失</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 518 L 280 553" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 746 L 280 781" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 32 1000 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1034" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">箭头为教学先后，不是实际运行追踪。</text>
+<text x="280" y="1064" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">两幅图从同一起点分别推演两种方案。</text>
+</g>
+</svg>

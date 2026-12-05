@@ -2930,6 +2930,47 @@ def etcd_readindex_apply_gate():
     d.save()
 
 
+def etcd_txn_lost_update():
+    d = Drawing('etcd-txn-lost-update', 1080, '每次读写都正确，仍会丢更新', '无条件方案 · m：键修改修订 · R：全局修订')
+    stages=[
+        (112,'① 共同起点：/workers = 4','m = 21，R = 21','业务意图：P 增加 1；Q 增加 2',WHITE),
+        (340,'② P、Q 各自 Get，再计算','两者都读到值 4、m = 21','P 准备 5；Q 准备 6；尚未写入',WHITE),
+        (568,'③ P 无条件 Put 5，成功','值 = 5，m = 22，R = 22','P 的增加 1 已经生效',GREEN),
+        (796,'④ Q 无条件 Put 6，成功','值 = 6，m = 23，R = 23','Q 仍用旧计算；应累计到 7 的意图丢失',PEACH),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=24)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1000)
+    d.text(280,1034,'箭头为教学先后，不是实际运行追踪。',size=21,color=MUTED,anchor='middle')
+    d.text(280,1064,'两幅图从同一起点分别推演两种方案。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_txn_conditional_retry():
+    d = Drawing('etcd-txn-conditional-retry', 1320, '比较与分支一起接受，失败重算', '条件事务方案 · m：键修改修订 · R：全局修订')
+    stages=[
+        (112,'① 同一起点：值 4、m = 21','P 准备 5；Q 准备 6；R = 21','两者都要求 m = 21 才执行 Put',WHITE),
+        (340,'② P 的事务：比较 + Then','21 = 21 → Put 5 → Succeeded=true','值 = 5，m = 22，R = 22',GREEN),
+        (568,'③ Q 的事务：比较 + Else','22 ≠ 21 → Get → Succeeded=false','返回值 5、m = 22；R 仍为 22',PEACH),
+        (796,'④ Q：保留意图，重新计算','仍需增加 2：5 + 2 = 7','新请求：要求 m = 22 才 Put 7',WHITE),
+        (1024,'⑤ Q 新事务：比较 + Then','22 = 22 → Put 7 → Succeeded=true','终点：值 = 7，m = 23，R = 23',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=22)
+        d.text(50,y+141,detail,size=22,color=MUTED)
+    for y in (278,506,734,962):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1232)
+    d.text(280,1268,'比较与分支之间，不插入其他状态修改。',size=22,weight=600,anchor='middle')
+    d.text(280,1301,'箭头：应用与客户端重算的选定教学先后。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -2987,7 +3028,8 @@ def main():
                 flink_incremental_file_sets, flink_incremental_retention,
                 flink_ttl_visibility, flink_ttl_restore,
                 etcd_leader_unknown_commit, etcd_leader_noop_prefix,
-                etcd_readindex_two_gaps, etcd_readindex_apply_gate]
+                etcd_readindex_two_gaps, etcd_readindex_apply_gate,
+                etcd_txn_lost_update, etcd_txn_conditional_retry]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
