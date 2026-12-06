@@ -566,6 +566,15 @@
       "source": "2026-12-05-etcd-txn-conditional-update.md",
       "id": "2026-12-05-etcd-txn-conditional-update",
       "insight": "把候选结果与它依赖的键版本一起提交，让比较和分支在同一次状态机操作中完成，冲突时保留业务意图、更新观察并重算。"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "etcd 先读全量再监听，怎样不漏掉中间的修改",
+      "subtitle": "沿一组配置追踪修订衔接、完整应用与历史失效后的重建",
+      "topic": "分布式系统",
+      "source": "2026-12-06-etcd-watch-snapshot-handoff.md",
+      "id": "2026-12-06-etcd-watch-snapshot-handoff",
+      "insight": "让完整状态与变化流共享修订边界，从快照的下一修订接续历史，完整应用后才推进本地进度，历史失效时重新建立状态与边界。"
     }
   ]
 }

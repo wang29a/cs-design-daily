@@ -2971,6 +2971,48 @@ def etcd_txn_conditional_retry():
     d.save()
 
 
+def etcd_watch_snapshot_handoff():
+    d = Drawing('etcd-watch-snapshot-handoff', 1320, '快照到 23，变化从 24 接上', '同一前缀 /cfg/ · c：缓存已完整应用的边界')
+    stages=[
+        (112,'① 完整 Range：响应 R = 23','workers = 7，mode = blue','整体安装缓存：c = 23',WHITE),
+        (340,'② 连接间隙中，两笔修改已完成','24：workers=8；25：两个键的事务','25 的结果：workers=9，mode=green',PEACH),
+        (568,'③ Watch：start_revision = 24','当前已到 25；所需事件历史仍在','创建成功时，缓存仍为 7、blue，c=23',WHITE),
+        (796,'④ 补齐并应用修订 24','workers = 8，mode = blue','应用完成，c = 24',GREEN),
+        (1024,'⑤ 完整应用修订 25 的两个事件','workers = 9，mode = green','本地整体发布完成，c = 25',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=22)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734,962):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1232)
+    d.text(280,1268,'历史保留，让连接间隙仍可补齐。',size=21,weight=600,anchor='middle')
+    d.text(280,1301,'箭头：选定事件与应用先后；不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_watch_compaction_rebuild():
+    d = Drawing('etcd-watch-compaction-rebuild', 1320, '历史接不上，就重建完整状态', '同一前缀 /cfg/ · 压缩边界 30 · 旧应用边界 25')
+    stages=[
+        (112,'① 旧缓存断线：c = 25','workers = 9，mode = green','此后服务端继续更新，缓存停止推进',WHITE),
+        (340,'② 服务端到 40；压缩到 30','从 26 重接：历史已不可用，监听取消','不能把缺失 26—30 当作没有修改',PEACH),
+        (568,'③ 旧缓存标为不可确认最新','不能只把起点改成 31','重新完整 Range /cfg/，准备替换',PEACH),
+        (796,'④ 新 Range：响应 R = 40','workers = 12，mode = green','完整结果准备好；旧项不可盲目保留',WHITE),
+        (1024,'⑤ 整体替换缓存，c = 40','workers = 12，mode = green','从 41 监听；历史失效时再次重建',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=22)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734,962):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1232)
+    d.text(280,1268,'重建当前状态，不会恢复每个历史动作。',size=22,weight=600,anchor='middle')
+    d.text(280,1301,'箭头：教学恢复先后；具体值为教学设定。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3029,7 +3071,8 @@ def main():
                 flink_ttl_visibility, flink_ttl_restore,
                 etcd_leader_unknown_commit, etcd_leader_noop_prefix,
                 etcd_readindex_two_gaps, etcd_readindex_apply_gate,
-                etcd_txn_lost_update, etcd_txn_conditional_retry]
+                etcd_txn_lost_update, etcd_txn_conditional_retry,
+                etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

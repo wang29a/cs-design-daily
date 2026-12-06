@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1320" viewBox="0 0 560 1320" role="img" aria-labelledby="title desc">
+<title id="title">快照到 23，变化从 24 接上</title><desc id="desc">同一前缀 /cfg/ · c：缓存已完整应用的边界</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1320" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">快照到 23，变化从 24 接上</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">同一前缀 /cfg/ · c：缓存已完整应用的边界</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① 完整 Range：响应 R = 23</text>
+<text x="50" y="204" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers = 7，mode = blue</text>
+<text x="50" y="253" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">整体安装缓存：c = 23</text>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② 连接间隙中，两笔修改已完成</text>
+<text x="50" y="432" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">24：workers=8；25：两个键的事务</text>
+<text x="50" y="481" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">25 的结果：workers=9，mode=green</text>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ Watch：start_revision = 24</text>
+<text x="50" y="660" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">当前已到 25；所需事件历史仍在</text>
+<text x="50" y="709" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">创建成功时，缓存仍为 7、blue，c=23</text>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ 补齐并应用修订 24</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers = 8，mode = blue</text>
+<text x="50" y="937" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">应用完成，c = 24</text>
+<rect x="32" y="1024" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1062" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑤ 完整应用修订 25 的两个事件</text>
+<text x="50" y="1116" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers = 9，mode = green</text>
+<text x="50" y="1165" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">本地整体发布完成，c = 25</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 518 L 280 553" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 746 L 280 781" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 974 L 280 1009" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 32 1232 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1268" fill="#18283b" font-size="21" font-weight="600" text-anchor="middle">历史保留，让连接间隙仍可补齐。</text>
+<text x="280" y="1301" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">箭头：选定事件与应用先后；不是运行追踪。</text>
+</g>
+</svg>
