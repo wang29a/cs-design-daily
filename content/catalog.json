@@ -575,6 +575,15 @@
       "source": "2026-12-06-etcd-watch-snapshot-handoff.md",
       "id": "2026-12-06-etcd-watch-snapshot-handoff",
       "insight": "让完整状态与变化流共享修订边界，从快照的下一修订接续历史，完整应用后才推进本地进度，历史失效时重新建立状态与边界。"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "etcd 怎样让抢锁者排队，又不把所有人一起叫醒",
+      "subtitle": "从三个参与者追踪前驱监听、租约退出与取得锁前的复查",
+      "topic": "分布式系统",
+      "source": "2026-12-07-etcd-mutex-predecessor-wait.md",
+      "id": "2026-12-07-etcd-mutex-predecessor-wait",
+      "insight": "把请求登记成按创建修订排序的独立键，每个等待者只跟随最近前驱，并在删除后复查队列与自身资格，让有序等待替代整群争抢。"
     }
   ]
 }

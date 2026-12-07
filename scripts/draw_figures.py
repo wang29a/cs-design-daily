@@ -3013,6 +3013,48 @@ def etcd_watch_compaction_rebuild():
     d.save()
 
 
+def etcd_mutex_predecessor_chain():
+    d = Drawing('etcd-mutex-predecessor-chain', 1040, '排好创建次序，只监听最近前驱', '锁前缀 /locks/job/ · 三个独立 Session 与租约')
+    for y,title,state,detail,fill in [
+        (112,'P：kP，CreateRevision = 41','绑定 P 的 Session 租约','最早的存活登记；P 已持锁',GREEN),
+        (390,'Q：kQ，CreateRevision = 42','绑定 Q 的 Session 租约','存在更早登记；Q 等待 kP',WHITE),
+        (668,'R：kR，CreateRevision = 43','绑定 R 的 Session 租约','存在更早登记；R 等待 kQ',WHITE),
+    ]:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=23)
+        d.text(50,y+141,detail,size=22,color=MUTED)
+    for low,high,label in [(390,278,'Q → kP：等待其 Delete'),(668,556,'R → kQ：等待其 Delete')]:
+        d.arrow([(100,low-13),(100,high+15)],color='teal')
+        d.text(145,(low+high)/2+8,label,size=23,color=TEAL)
+    d.text(280,898,'41 < 42 < 43：按创建修订，不按键名',size=22,weight=600,anchor='middle')
+    d.rule(936)
+    d.text(280,974,'箭头：等待者 → 被监听的最近前驱。',size=21,anchor='middle')
+    d.text(280,1010,'kP、kQ、kR 是键的教学别名；不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_mutex_predecessor_recheck():
+    d = Drawing('etcd-mutex-predecessor-recheck', 1320, '前驱删除后，先复查再取得锁', 'P@41 持锁 · Q@42 等待 · R@43 等待')
+    stages=[
+        (112,'① Q 租约到期：44 删除 kQ','R 收到前驱 kQ 的 Delete','P 的 kP@41 仍存在；R 不能获锁',PEACH),
+        (340,'② R 再查：响应修订 44','最近前驱变成 kP@41','查询范围：CreateRevision <= 42',WHITE),
+        (568,'③ Watch 尚未建立，P 已解锁','45 删除 kP；R 随后从 44 监听 kP','历史尚在，仍能收到删除 45',WHITE),
+        (796,'④ R 再查：更早登记已为空','只剩自己的 kR@43；尚需检查自己','没有前驱，不代表自己的登记仍有效',WHITE),
+        (1024,'⑤ 确认 kR 仍存在，Lock 成功','R 的租约有效，创建修订仍为 43','R 开始受协调任务；不含外部资源保证',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=22)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734,962):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1232)
+    d.text(280,1268,'删除通知触发复查；队列条件决定资格。',size=22,weight=600,anchor='middle')
+    d.text(280,1301,'箭头：选定教学先后；未运行集群。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3072,7 +3114,8 @@ def main():
                 etcd_leader_unknown_commit, etcd_leader_noop_prefix,
                 etcd_readindex_two_gaps, etcd_readindex_apply_gate,
                 etcd_txn_lost_update, etcd_txn_conditional_retry,
-                etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild]
+                etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild,
+                etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

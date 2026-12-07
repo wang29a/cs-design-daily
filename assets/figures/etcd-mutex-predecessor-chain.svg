@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1040" viewBox="0 0 560 1040" role="img" aria-labelledby="title desc">
+<title id="title">排好创建次序，只监听最近前驱</title><desc id="desc">锁前缀 /locks/job/ · 三个独立 Session 与租约</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1040" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">排好创建次序，只监听最近前驱</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">锁前缀 /locks/job/ · 三个独立 Session 与租约</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">P：kP，CreateRevision = 41</text>
+<text x="50" y="204" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">绑定 P 的 Session 租约</text>
+<text x="50" y="253" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">最早的存活登记；P 已持锁</text>
+<rect x="32" y="390" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="428" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">Q：kQ，CreateRevision = 42</text>
+<text x="50" y="482" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">绑定 Q 的 Session 租约</text>
+<text x="50" y="531" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">存在更早登记；Q 等待 kP</text>
+<rect x="32" y="668" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="706" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">R：kR，CreateRevision = 43</text>
+<text x="50" y="760" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">绑定 R 的 Session 租约</text>
+<text x="50" y="809" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">存在更早登记；R 等待 kQ</text>
+<path d="M 100 377 L 100 293" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="145" y="342.0" fill="#287467" font-size="23" font-weight="400" text-anchor="start">Q → kP：等待其 Delete</text>
+<path d="M 100 655 L 100 571" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="145" y="620.0" fill="#287467" font-size="23" font-weight="400" text-anchor="start">R → kQ：等待其 Delete</text>
+<text x="280" y="898" fill="#18283b" font-size="22" font-weight="600" text-anchor="middle">41 &lt; 42 &lt; 43：按创建修订，不按键名</text>
+<path d="M 32 936 H 528" stroke="#d9dfdc"/>
+<text x="280" y="974" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">箭头：等待者 → 被监听的最近前驱。</text>
+<text x="280" y="1010" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">kP、kQ、kR 是键的教学别名；不是运行追踪。</text>
+</g>
+</svg>

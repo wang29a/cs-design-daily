@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1320" viewBox="0 0 560 1320" role="img" aria-labelledby="title desc">
+<title id="title">前驱删除后，先复查再取得锁</title><desc id="desc">P@41 持锁 · Q@42 等待 · R@43 等待</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1320" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">前驱删除后，先复查再取得锁</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">P@41 持锁 · Q@42 等待 · R@43 等待</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① Q 租约到期：44 删除 kQ</text>
+<text x="50" y="204" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">R 收到前驱 kQ 的 Delete</text>
+<text x="50" y="253" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 的 kP@41 仍存在；R 不能获锁</text>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② R 再查：响应修订 44</text>
+<text x="50" y="432" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">最近前驱变成 kP@41</text>
+<text x="50" y="481" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">查询范围：CreateRevision &lt;= 42</text>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ Watch 尚未建立，P 已解锁</text>
+<text x="50" y="660" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">45 删除 kP；R 随后从 44 监听 kP</text>
+<text x="50" y="709" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">历史尚在，仍能收到删除 45</text>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">④ R 再查：更早登记已为空</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">只剩自己的 kR@43；尚需检查自己</text>
+<text x="50" y="937" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">没有前驱，不代表自己的登记仍有效</text>
+<rect x="32" y="1024" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1062" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">⑤ 确认 kR 仍存在，Lock 成功</text>
+<text x="50" y="1116" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">R 的租约有效，创建修订仍为 43</text>
+<text x="50" y="1165" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">R 开始受协调任务；不含外部资源保证</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 518 L 280 553" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 746 L 280 781" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 974 L 280 1009" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 32 1232 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1268" fill="#18283b" font-size="22" font-weight="600" text-anchor="middle">删除通知触发复查；队列条件决定资格。</text>
+<text x="280" y="1301" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">箭头：选定教学先后；未运行集群。</text>
+</g>
+</svg>
