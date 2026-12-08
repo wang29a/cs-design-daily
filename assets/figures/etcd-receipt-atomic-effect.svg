@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1056" viewBox="0 0 560 1056" role="img" aria-labelledby="title desc">
+<title id="title">把修改与完成凭据放进同一事务</title><desc id="desc">A7：/workers 增加 2 · 凭据键 /ops/A7</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1056" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">把修改与完成凭据放进同一事务</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">A7：/workers 增加 2 · 凭据键 /ops/A7</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">① 读取起点：全局修订 45</text>
+<text x="50" y="204" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">/workers = 7，mod_revision = 23</text>
+<text x="50" y="253" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">/ops/A7 不存在；候选结果 = 9</text>
+<rect x="32" y="350" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="388" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">② 同时检查两个接受条件</text>
+<text x="50" y="442" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">A7 凭据的 CreateRevision = 0</text>
+<text x="50" y="491" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">workers 的 ModRevision = 23</text>
+<rect x="32" y="588" width="496" height="300" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="628" fill="#18283b" font-size="24" font-weight="650" text-anchor="start">③ 同一事务：修订 46 生效</text>
+<text x="50" y="685" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">/workers = 9；修改修订 46</text>
+<text x="50" y="739" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">A7 凭据：target = /workers</text>
+<text x="50" y="787" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">delta = 2，result = 9</text>
+<text x="50" y="856" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">凭据创建修订 46；与修改一起发布</text>
+<path d="M 280 290 L 280 335" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 280 528 L 280 573" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="280" y="940" fill="#18283b" font-size="22" font-weight="600" text-anchor="middle">两键一起生效；发送回复是另一件事。</text>
+<path d="M 32 978 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1016" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">箭头：教学状态变化；没有执行故障实验。</text>
+</g>
+</svg>

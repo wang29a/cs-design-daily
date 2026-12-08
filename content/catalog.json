@@ -584,6 +584,15 @@
       "source": "2026-12-07-etcd-mutex-predecessor-wait.md",
       "id": "2026-12-07-etcd-mutex-predecessor-wait",
       "insight": "把请求登记成按创建修订排序的独立键，每个等待者只跟随最近前驱，并在删除后复查队列与自身资格，让有序等待替代整群争抢。"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "用 etcd 修改状态，怎样让超时重试不再多做一次",
+      "subtitle": "从一次丢失的成功回复追踪业务编号、原子凭据与原结果查询",
+      "topic": "分布式系统",
+      "source": "2026-12-08-etcd-operation-receipt-retry.md",
+      "id": "2026-12-08-etcd-operation-receipt-retry",
+      "insight": "让稳定业务编号的结果凭据与状态修改在同一条件事务中共同生效，重复尝试据此返回原结果，并把保证约束在凭据保留的事务域内。"
     }
   ]
 }

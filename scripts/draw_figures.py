@@ -3055,6 +3055,50 @@ def etcd_mutex_predecessor_recheck():
     d.save()
 
 
+def etcd_receipt_atomic_effect():
+    d = Drawing('etcd-receipt-atomic-effect', 1056, '把修改与完成凭据放进同一事务', 'A7：/workers 增加 2 · 凭据键 /ops/A7')
+    d.rect(32,112,496,166,WHITE)
+    d.text(50,150,'① 读取起点：全局修订 45',size=24,weight=650)
+    d.text(50,204,'/workers = 7，mod_revision = 23',size=23)
+    d.text(50,253,'/ops/A7 不存在；候选结果 = 9',size=22,color=MUTED)
+    d.rect(32,350,496,166,WHITE)
+    d.text(50,388,'② 同时检查两个接受条件',size=24,weight=650)
+    d.text(50,442,'A7 凭据的 CreateRevision = 0',size=23)
+    d.text(50,491,'workers 的 ModRevision = 23',size=23)
+    d.rect(32,588,496,300,GREEN)
+    d.text(50,628,'③ 同一事务：修订 46 生效',size=24,weight=650)
+    d.text(50,685,'/workers = 9；修改修订 46',size=23,weight=600)
+    d.text(50,739,'A7 凭据：target = /workers',size=23)
+    d.text(50,787,'delta = 2，result = 9',size=23,weight=600)
+    d.text(50,856,'凭据创建修订 46；与修改一起发布',size=22,color=MUTED)
+    for y in (278,516):d.arrow([(280,y+12),(280,y+57)],color='teal')
+    d.text(280,940,'两键一起生效；发送回复是另一件事。',size=22,weight=600,anchor='middle')
+    d.rule(978)
+    d.text(280,1016,'箭头：教学状态变化；没有执行故障实验。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_receipt_lost_reply():
+    d = Drawing('etcd-receipt-lost-reply', 1320, '回复丢了，仍返回原操作的结果', '固定业务编号 A7 · 另一笔操作使用不同编号 A8')
+    stages=[
+        (112,'① A7：请求增加 2','起点 workers = 7；候选结果 = 9','同一逻辑操作的重试始终使用 A7',WHITE),
+        (340,'② 修订 46：效果与凭据已生效','workers = 9；A7 的 result = 9','成功回复丢失；客户端只看到超时',PEACH),
+        (568,'③ A8：另一笔增加 1 完成','修订 47：workers = 10','A7 凭据仍为 9；A8 另记结果 10',WHITE),
+        (796,'④ 重试 A7：读取并核对凭据','目标、增量匹配；原结果 = 9','不能按当前值 10 再增加 2',GREEN),
+        (1024,'⑤ 返回 A7 的结果 9','当前 workers 仍为 10；全局仍为 47','纯查询没有新增修订 48',GREEN),
+    ]
+    for y,title,state,detail,fill in stages:
+        d.rect(32,y,496,166,fill)
+        d.text(50,y+38,title,size=24,weight=650)
+        d.text(50,y+92,state,size=23)
+        d.text(50,y+141,detail,size=21,color=MUTED)
+    for y in (278,506,734,962):d.arrow([(280,y+12),(280,y+47)],color='teal')
+    d.rule(1232)
+    d.text(280,1268,'原操作结果，与当前状态是两种回答。',size=22,weight=600,anchor='middle')
+    d.text(280,1301,'箭头：选定教学先后；不是网络追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3115,7 +3159,8 @@ def main():
                 etcd_readindex_two_gaps, etcd_readindex_apply_gate,
                 etcd_txn_lost_update, etcd_txn_conditional_retry,
                 etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild,
-                etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck]
+                etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck,
+                etcd_receipt_atomic_effect, etcd_receipt_lost_reply]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
