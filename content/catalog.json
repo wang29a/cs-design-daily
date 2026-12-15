@@ -593,6 +593,15 @@
       "source": "2026-12-08-etcd-operation-receipt-retry.md",
       "id": "2026-12-08-etcd-operation-receipt-retry",
       "insight": "让稳定业务编号的结果凭据与状态修改在同一条件事务中共同生效，重复尝试据此返回原结果，并把保证约束在凭据保留的事务域内。"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "etcd 租约已经过期，旧持锁者为什么还可能写坏数据",
+      "subtitle": "从一条迟到的报告发布请求追踪资格编号、接收端高水位与生效边界",
+      "topic": "分布式系统",
+      "source": "2026-12-15-etcd-lease-external-fencing.md",
+      "id": "2026-12-15-etcd-lease-external-fencing",
+      "insight": "把递增的持有资格带到效果入口，由接收端原子记住已接受的最高编号并拒绝旧请求，将远端进程失效与旧写入隔离分开兑现。"
     }
   ]
 }

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1320" viewBox="0 0 560 1320" role="img" aria-labelledby="title desc">
+<title id="title">旧进程恢复，下一行仍然会执行</title><desc id="desc">教学反例 · 向下为先后 · 外部存储没有资格校验</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1320" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">旧进程恢复，下一行仍然会执行</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学反例 · 向下为先后 · 外部存储没有资格校验</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① P 已获锁，准备发布 vP</text>
+<text x="50" y="204" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">kP@41；写前检查通过后暂停</text>
+<text x="50" y="253" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">外部报告指针仍为 v0</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)"/>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">② 租约失效，队列可以推进</text>
+<text x="50" y="432" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">修订 45：kP 被删除</text>
+<text x="50" y="481" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 的进程与在途请求不会被撤销</text>
+<path d="M 280 518 L 280 553" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)"/>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">③ Q 用新的登记取得锁</text>
+<text x="50" y="660" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">kQ@46；Lock 已返回成功</text>
+<text x="50" y="709" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">Q 准备发布新报告 vQ</text>
+<path d="M 280 746 L 280 781" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)"/>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">④ Q 的发布先到达外部存储</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">不校验资格：pointer = vQ</text>
+<text x="50" y="937" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">etcd 锁与这次写入没有共同事务</text>
+<path d="M 280 974 L 280 1009" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)"/>
+<rect x="32" y="1024" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1062" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">⑤ P 恢复，旧发布随后到达</text>
+<text x="50" y="1116" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">不校验资格：pointer = vP</text>
+<text x="50" y="1165" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">旧结果覆盖了 Q 已发布的新结果</text>
+<path d="M 32 1232 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1268" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">租约清理登记，不会停止远端执行。</text>
+<text x="280" y="1301" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">41、45、46 是键值修订，不是时间。</text>
+</g>
+</svg>

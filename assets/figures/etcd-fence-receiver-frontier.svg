@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1320" viewBox="0 0 560 1320" role="img" aria-labelledby="title desc">
+<title id="title">新资格生效后，接收端挡住旧写入</title><desc id="desc">教学协议 · 向下为先后 · H 属于外部报告存储</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1320" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">新资格生效后，接收端挡住旧写入</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学协议 · 向下为先后 · H 属于外部报告存储</text>
+<rect x="32" y="112" width="496" height="166" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="150" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① P 已发布 v0，又准备了 vP</text>
+<text x="50" y="204" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">外部存储：(H=41, pointer=v0)</text>
+<text x="50" y="253" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 在持锁期间暂停，旧发布尚未到达</text>
+<path d="M 280 290 L 280 325" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="340" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="378" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">② 删除 kP；Q 以 kQ@46 获锁</text>
+<text x="50" y="432" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">外部存储仍是 (41, v0)</text>
+<text x="50" y="481" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">etcd 的交接还没有推进外部 H</text>
+<path d="M 280 518 L 280 553" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="568" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="606" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">③ Q 携 t=46 发布 vQ</text>
+<text x="50" y="660" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">46 ≥ 41：原子保存 (46, vQ)</text>
+<text x="50" y="709" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">比较、H 与指针写入不可分开</text>
+<path d="M 280 746 L 280 781" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="796" width="496" height="166" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="834" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">④ P 的旧请求携 t=41 到达</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">41 &lt; 46：拒绝，不修改状态</text>
+<text x="50" y="937" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">不能用过期工作覆盖已接受的新资格</text>
+<path d="M 280 974 L 280 1009" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="1024" width="496" height="166" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1062" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">⑤ 本轮发布结束</text>
+<text x="50" y="1116" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">外部存储仍是 (46, vQ)</text>
+<text x="50" y="1165" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">P 放弃旧工作；不会擅自改用 t=46</text>
+<path d="M 32 1232 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1268" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">不变量：接收端已接受的资格不倒退。</text>
+<text x="280" y="1301" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">H=46 前仍有空隙；相同令牌不自动去重。</text>
+</g>
+</svg>

@@ -3099,6 +3099,50 @@ def etcd_receipt_lost_reply():
     d.save()
 
 
+def etcd_fence_stale_publisher():
+    d = Drawing('etcd-fence-stale-publisher', 1320, '旧进程恢复，下一行仍然会执行', '教学反例 · 向下为先后 · 外部存储没有资格校验')
+    rows = [
+        (112, '① P 已获锁，准备发布 vP', 'kP@41；写前检查通过后暂停', '外部报告指针仍为 v0', WHITE),
+        (340, '② 租约失效，队列可以推进', '修订 45：kP 被删除', 'P 的进程与在途请求不会被撤销', PEACH),
+        (568, '③ Q 用新的登记取得锁', 'kQ@46；Lock 已返回成功', 'Q 准备发布新报告 vQ', WHITE),
+        (796, '④ Q 的发布先到达外部存储', '不校验资格：pointer = vQ', 'etcd 锁与这次写入没有共同事务', GREEN),
+        (1024, '⑤ P 恢复，旧发布随后到达', '不校验资格：pointer = vP', '旧结果覆盖了 Q 已发布的新结果', PEACH),
+    ]
+    for i, (y, title, state, detail, fill) in enumerate(rows):
+        d.rect(32, y, 496, 166, fill)
+        d.text(50, y+38, title, size=24, weight=600)
+        d.text(50, y+92, state, size=22)
+        d.text(50, y+141, detail, size=21, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+178), (280, rows[i+1][0]-15)], color='rust')
+    d.rule(1232)
+    d.text(280,1268,'租约清理登记，不会停止远端执行。',size=22,anchor='middle')
+    d.text(280,1301,'41、45、46 是键值修订，不是时间。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_fence_receiver_frontier():
+    d = Drawing('etcd-fence-receiver-frontier', 1320, '新资格生效后，接收端挡住旧写入', '教学协议 · 向下为先后 · H 属于外部报告存储')
+    rows = [
+        (112, '① P 已发布 v0，又准备了 vP', '外部存储：(H=41, pointer=v0)', 'P 在持锁期间暂停，旧发布尚未到达', WHITE),
+        (340, '② 删除 kP；Q 以 kQ@46 获锁', '外部存储仍是 (41, v0)', 'etcd 的交接还没有推进外部 H', PEACH),
+        (568, '③ Q 携 t=46 发布 vQ', '46 ≥ 41：原子保存 (46, vQ)', '比较、H 与指针写入不可分开', GREEN),
+        (796, '④ P 的旧请求携 t=41 到达', '41 < 46：拒绝，不修改状态', '不能用过期工作覆盖已接受的新资格', PEACH),
+        (1024, '⑤ 本轮发布结束', '外部存储仍是 (46, vQ)', 'P 放弃旧工作；不会擅自改用 t=46', GREEN),
+    ]
+    for i, (y, title, state, detail, fill) in enumerate(rows):
+        d.rect(32, y, 496, 166, fill)
+        d.text(50, y+38, title, size=24, weight=600)
+        d.text(50, y+92, state, size=22)
+        d.text(50, y+141, detail, size=21, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+178), (280, rows[i+1][0]-15)], color='teal')
+    d.rule(1232)
+    d.text(280,1268,'不变量：接收端已接受的资格不倒退。',size=22,anchor='middle')
+    d.text(280,1301,'H=46 前仍有空隙；相同令牌不自动去重。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3160,7 +3204,8 @@ def main():
                 etcd_txn_lost_update, etcd_txn_conditional_retry,
                 etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild,
                 etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck,
-                etcd_receipt_atomic_effect, etcd_receipt_lost_reply]
+                etcd_receipt_atomic_effect, etcd_receipt_lost_reply,
+                etcd_fence_stale_publisher, etcd_fence_receiver_frontier]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
