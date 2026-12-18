@@ -3143,6 +3143,52 @@ def etcd_fence_receiver_frontier():
     d.save()
 
 
+def etcd_learner_voter_gap():
+    d = Drawing('etcd-learner-voter-gap', 904, 'D 尚未启动，多数已经变成三台', '教学模型 · 箭头指向下一状态')
+    rows = [
+        ('A、B、C 正常运行', '三名投票成员，多数需两台', '共同应用到 100，workers = 2', WHITE),
+        ('索引 101 的加入记录生效', '投票成员增为 A、B、C、D', '多数需三台，D 尚未启动', PEACH),
+        ('C 在配置生效后断线', 'A、B 仍可通信', '可提供确认的投票成员只剩两台', PEACH),
+        ('索引 102 的写入等待提交', '两份确认低于三份门槛', '已应用的 workers 仍为 2', PEACH),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='rust')
+    d.rule(812)
+    d.text(280,849,'C 断线只减少可用确认。',size=22,anchor='middle')
+    d.text(280,882,'配置保留四名投票成员。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_learner_promotion():
+    d = Drawing('etcd-learner-promotion', 1256, 'D 先复制日志，再成为投票成员', '教学模型 · 箭头指向下一状态')
+    rows = [
+        ('加入 D 作为学习者', '应用 101，投票成员 A、B、C', 'D 开始复制，多数仍需两台', WHITE),
+        ('C 断线，A 和 B 保存 102', '两份确认满足旧配置', 'A 应用后 workers 从 2 变为 3', GREEN),
+        ('D 到 60 时申请晋升', '60 ÷ 102 < 0.9，检查未通过', 'D 保持学习者身份并继续复制', PEACH),
+        ('C 恢复，C 和 D 都到 102', '管理员再次提出晋升', '这时多数仍需两台', WHITE),
+        ('旧配置提交 103，随后应用', 'D 成为投票成员', 'A、B、C、D 投票，多数需三台', GREEN),
+        ('A、B、D 保存 104', '三份确认满足新配置', 'A 应用后 workers 从 3 变为 4', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(1164)
+    d.text(280,1201,'进度达标后仍须提交并应用晋升。',size=22,anchor='middle')
+    d.text(280,1234,'图中数字是 Raft 日志索引。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3205,7 +3251,8 @@ def main():
                 etcd_watch_snapshot_handoff, etcd_watch_compaction_rebuild,
                 etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck,
                 etcd_receipt_atomic_effect, etcd_receipt_lost_reply,
-                etcd_fence_stale_publisher, etcd_fence_receiver_frontier]
+                etcd_fence_stale_publisher, etcd_fence_receiver_frontier,
+                etcd_learner_voter_gap, etcd_learner_promotion]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

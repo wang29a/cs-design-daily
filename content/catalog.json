@@ -602,6 +602,15 @@
       "source": "2026-12-15-etcd-lease-external-fencing.md",
       "id": "2026-12-15-etcd-lease-external-fencing",
       "insight": "把递增的持有资格带到效果入口，由接收端原子记住已接受的最高编号并拒绝旧请求，将远端进程失效与旧写入隔离分开兑现。"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "etcd 新节点进了集群，为什么要等一等才给它投票权",
+      "subtitle": "从三台扩到四台时，怎样让新副本追日志而不先抬高多数门槛",
+      "topic": "分布式系统",
+      "source": "2026-12-18-etcd-learner-promotion.md",
+      "id": "2026-12-18-etcd-learner-promotion",
+      "insight": "把新副本的复制资格与投票资格分两次配置变更授予，让追赶期间继续依赖旧多数，并在晋升生效后才改用新多数。"
     }
   ]
 }
