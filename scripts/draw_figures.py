@@ -3189,6 +3189,51 @@ def etcd_learner_promotion():
     d.save()
 
 
+def etcd_snapshot_log_boundary():
+    d = Drawing('etcd-snapshot-log-boundary', 904, 'D 需要补 61，A 的条目从 181 起', '教学模型 · 箭头指向下一步')
+    rows = [
+        ('D 已应用到索引 60', '正常续传需要从 61 开始', '追加消息要带前驱 60 的任期', WHITE),
+        ('A 已应用到索引 200', '压缩后完整条目从 181 开始', '180 只保留索引与任期', GREEN),
+        ('A 尝试构造发给 D 的追加', '前驱 60 的任期已取不到', '直接发 181 也接不上 D 的前缀', PEACH),
+        ('A 转向快照复制', '交付索引 200 所代表的状态', '让 D 从新的共同位置继续', WHITE),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='rust')
+    d.rule(812)
+    d.text(280,849,'匹配到 180 的副本仍可从 181 追赶。',size=21,anchor='middle')
+    d.text(280,882,'图中数字是 Raft 日志索引。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_snapshot_tail_replay():
+    d = Drawing('etcd-snapshot-tail-replay', 1080, 'D 从快照的下一条日志继续', '教学模型 · 箭头指向下一状态')
+    rows = [
+        ('A 捕获索引 200、任期 7 的状态', 'workers=4，quota=8，mode=blue', '快照附带成员配置，D 仍是学习者', WHITE),
+        ('快照传输期间，A、B 提交新写入', '201 设 workers=5', '202 设 mode=green', WHITE),
+        ('D 安装快照，应用位置到 200', 'workers=4，quota=8，mode=blue', '日志匹配从边界 (200, 7) 接续', GREEN),
+        ('D 接收并应用索引 201', 'workers=5，quota=8，mode=blue', '按共同前缀继续执行已提交条目', GREEN),
+        ('D 应用索引 202', 'workers=5，quota=8，mode=green', 'D 达到例子指定的应用位置', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'快照覆盖到 200，增量从 201 开始。',size=21,anchor='middle')
+    d.text(280,1058,'接收日志与应用到数据库有各自的进度。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3252,7 +3297,8 @@ def main():
                 etcd_mutex_predecessor_chain, etcd_mutex_predecessor_recheck,
                 etcd_receipt_atomic_effect, etcd_receipt_lost_reply,
                 etcd_fence_stale_publisher, etcd_fence_receiver_frontier,
-                etcd_learner_voter_gap, etcd_learner_promotion]
+                etcd_learner_voter_gap, etcd_learner_promotion,
+                etcd_snapshot_log_boundary, etcd_snapshot_tail_replay]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

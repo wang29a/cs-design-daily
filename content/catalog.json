@@ -611,6 +611,15 @@
       "source": "2026-12-18-etcd-learner-promotion.md",
       "id": "2026-12-18-etcd-learner-promotion",
       "insight": "把新副本的复制资格与投票资格分两次配置变更授予，让追赶期间继续依赖旧多数，并在晋升生效后才改用新多数。"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "etcd 的旧日志已经清理，落后的副本怎样追上来",
+      "subtitle": "从一次断线追踪快照如何补上已清理的日志，并从下一条继续复制",
+      "topic": "分布式系统",
+      "source": "2026-12-19-etcd-snapshot-log-catchup.md",
+      "id": "2026-12-19-etcd-snapshot-log-catchup",
+      "insight": "让完整状态与日志位置、任期和成员配置一起交付，落后副本就能从同一边界接上仍保留的增量。"
     }
   ]
 }
