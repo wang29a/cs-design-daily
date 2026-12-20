@@ -3234,6 +3234,53 @@ def etcd_snapshot_tail_replay():
     d.save()
 
 
+def etcd_pipeline_match_next():
+    d = Drawing('etcd-pipeline-match-next', 1080, '先发下一批，确认位置等回复', '教学模型 · A 记录 B 的进度 · 向下为先后')
+    rows = [
+        ('B 已确认匹配到 202', 'Match=202，Next=203', '在途 0 / 2 批，A 有 203 至 206', WHITE),
+        ('A 发出 203、204', 'Match=202，Next=205', '在途 1 / 2 批，记录批末 204', WHITE),
+        ('A 接着发出 205、206', 'Match=202，Next=207', '在途 2 / 2 批，批末为 204、206', PEACH),
+        ('A 收到 B 对 206 的确认', 'Match=206，Next=207', 'B 保存两批，A 一起释放额度', GREEN),
+        ('A 和 B 达到当前任期的多数', 'A 提交并应用到 206', 'workers=7，quota=9，mode=drain', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'计算可提交前缀时使用 Match。',size=21,anchor='middle')
+    d.text(280,1058,'A 未收到 204 的回复也能继续。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_pipeline_full_window():
+    d = Drawing('etcd-pipeline-full-window', 1256, '窗口满了，空追加仍能探测', '教学模型 · A 记录 B 的进度 · 向下为先后')
+    rows = [
+        ('两批都丢失，B 仍在 202', 'Match=202，Next=207', 'A 的在途记录仍占满两格', PEACH),
+        ('A 收到 B 的心跳回应', '允许尝试一次追加', 'Match 仍是 202，窗口仍满', WHITE),
+        ('A 发送以前驱 206 开头的空追加', 'B 找不到匹配的 206，拒绝', '空追加无需登记新的数据批次', PEACH),
+        ('A 回到探测状态', 'Match=202，Next=203', '清空旧记录，重发 203、204', WHITE),
+        ('B 确认 204，A 恢复正常复制', 'Match=204，Next=205', 'A 接着发送 205、206', GREEN),
+        ('B 再确认到 206', 'Match=206，Next=207', 'A 和 B 足以提交到 206', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=23, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(1164)
+    d.text(280,1201,'空追加询问 B 能否匹配发送末尾。',size=21,anchor='middle')
+    d.text(280,1234,'拒绝使 A 从已确认的前缀重新探测。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3298,7 +3345,8 @@ def main():
                 etcd_receipt_atomic_effect, etcd_receipt_lost_reply,
                 etcd_fence_stale_publisher, etcd_fence_receiver_frontier,
                 etcd_learner_voter_gap, etcd_learner_promotion,
-                etcd_snapshot_log_boundary, etcd_snapshot_tail_replay]
+                etcd_snapshot_log_boundary, etcd_snapshot_tail_replay,
+                etcd_pipeline_match_next, etcd_pipeline_full_window]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

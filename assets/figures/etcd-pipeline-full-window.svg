@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1256" viewBox="0 0 560 1256" role="img" aria-labelledby="title desc">
+<title id="title">窗口满了，空追加仍能探测</title><desc id="desc">教学模型 · A 记录 B 的进度 · 向下为先后</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1256" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">窗口满了，空追加仍能探测</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · A 记录 B 的进度 · 向下为先后</text>
+<rect x="32" y="112" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="146" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">两批都丢失，B 仍在 202</text>
+<text x="50" y="188" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">Match=202，Next=207</text>
+<text x="50" y="224" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">A 的在途记录仍占满两格</text>
+<path d="M 280 254 L 280 276" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="288" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="322" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">A 收到 B 的心跳回应</text>
+<text x="50" y="364" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">允许尝试一次追加</text>
+<text x="50" y="400" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">Match 仍是 202，窗口仍满</text>
+<path d="M 280 430 L 280 452" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="464" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="498" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">A 发送以前驱 206 开头的空追加</text>
+<text x="50" y="540" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">B 找不到匹配的 206，拒绝</text>
+<text x="50" y="576" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">空追加无需登记新的数据批次</text>
+<path d="M 280 606 L 280 628" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="640" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="674" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">A 回到探测状态</text>
+<text x="50" y="716" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">Match=202，Next=203</text>
+<text x="50" y="752" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">清空旧记录，重发 203、204</text>
+<path d="M 280 782 L 280 804" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="816" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">B 确认 204，A 恢复正常复制</text>
+<text x="50" y="892" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">Match=204，Next=205</text>
+<text x="50" y="928" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">A 接着发送 205、206</text>
+<path d="M 280 958 L 280 980" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="992" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="1026" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">B 再确认到 206</text>
+<text x="50" y="1068" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">Match=206，Next=207</text>
+<text x="50" y="1104" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">A 和 B 足以提交到 206</text>
+<path d="M 32 1164 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1201" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">空追加询问 B 能否匹配发送末尾。</text>
+<text x="280" y="1234" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">拒绝使 A 从已确认的前缀重新探测。</text>
+</g>
+</svg>

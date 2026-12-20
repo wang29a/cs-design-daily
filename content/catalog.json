@@ -620,6 +620,15 @@
       "source": "2026-12-19-etcd-snapshot-log-catchup.md",
       "id": "2026-12-19-etcd-snapshot-log-catchup",
       "insight": "让完整状态与日志位置、任期和成员配置一起交付，落后副本就能从同一边界接上仍保留的增量。"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "etcd 还没收到确认，为什么可以继续发下一批日志",
+      "subtitle": "追踪两批日志如何提前发出、累计确认，又在窗口占满时重新取得进展",
+      "topic": "分布式系统",
+      "source": "2026-12-20-etcd-raft-pipeline.md",
+      "id": "2026-12-20-etcd-raft-pipeline",
+      "insight": "把下一发送位置与已确认的匹配位置分开，在有限窗口内重叠往返等待，并用前驱匹配恢复停住的复制。"
     }
   ]
 }
