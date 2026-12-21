@@ -3281,6 +3281,51 @@ def etcd_pipeline_full_window():
     d.save()
 
 
+def etcd_transfer_catchup():
+    d = Drawing('etcd-transfer-catchup', 904, 'A 把追赶的终点定在 208', '教学模型 · A 在任期 7 · 向下为先后')
+    rows = [
+        ('A、B 日志到 208，C 到 206', 'A 已提交并应用到 208', '数据库中 workers=8', WHITE),
+        ('A 登记目标 C，拒绝新提案', 'A 的日志末尾停在 208', 'A 仍在任，继续向 C 复制', PEACH),
+        ('C 保存 207、208 并确认', 'A 将 C 的 Match 推到 208', '确认的是日志匹配位置', GREEN),
+        ('A 向 C 发送 MsgTimeoutNow', 'Match 与日志末尾均为 208', '通知 C 立即发起选举', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(812)
+    d.text(280,849,'收到 C 的确认后才发出选举通知。',size=21,anchor='middle')
+    d.text(280,882,'206 至 208 是 Raft 日志索引。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_transfer_election():
+    d = Drawing('etcd-transfer-election', 1080, 'C 以多数票接手，再处理写入', '教学模型 · 任期 7 → 8 · 向下为先后')
+    rows = [
+        ('C 收到 MsgTimeoutNow', '立即发起任期 8 的正式选举', '候选日志末尾为任期 7、索引 208', WHITE),
+        ('B 检查日志，投给 C', 'C 加上自己的票，获得 2 / 3', 'C 成为任期 8 的领导者', GREEN),
+        ('etcd 观察到 C 已接班', 'MoveLeader 可以返回', '返回条件是已观察到领导者 C', GREEN),
+        ('C 和 B 提交空日志 209', '209 属于任期 8', '此后 A 可以下线维护', WHITE),
+        ('C 和 B 提交写入 210', 'C 应用后，workers=9', '客户端收到写入成功', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'图中取交班返回先于 209 提交的时序。',size=21,anchor='middle')
+    d.text(280,1058,'领导者观察与日志提交各有判定条件。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3346,7 +3391,8 @@ def main():
                 etcd_fence_stale_publisher, etcd_fence_receiver_frontier,
                 etcd_learner_voter_gap, etcd_learner_promotion,
                 etcd_snapshot_log_boundary, etcd_snapshot_tail_replay,
-                etcd_pipeline_match_next, etcd_pipeline_full_window]
+                etcd_pipeline_match_next, etcd_pipeline_full_window,
+                etcd_transfer_catchup, etcd_transfer_election]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

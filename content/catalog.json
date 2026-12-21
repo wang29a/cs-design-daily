@@ -629,6 +629,15 @@
       "source": "2026-12-20-etcd-raft-pipeline.md",
       "id": "2026-12-20-etcd-raft-pipeline",
       "insight": "把下一发送位置与已确认的匹配位置分开，在有限窗口内重叠往返等待，并用前驱匹配恢复停住的复制。"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "etcd 要让领导者交班，为什么先等接班人补齐日志",
+      "subtitle": "旧领导者怎样让指定副本尽快接班，又保留多数投票？",
+      "topic": "分布式系统",
+      "source": "2026-12-21-etcd-leader-transfer.md",
+      "id": "2026-12-21-etcd-leader-transfer",
+      "insight": "旧领导者暂时拒绝新提案，把日志末尾固定下来，等指定副本确认追平后再触发正式选举。"
     }
   ]
 }
