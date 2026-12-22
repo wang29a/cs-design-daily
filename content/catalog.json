@@ -638,6 +638,15 @@
       "source": "2026-12-21-etcd-leader-transfer.md",
       "id": "2026-12-21-etcd-leader-transfer",
       "insight": "旧领导者暂时拒绝新提案，把日志末尾固定下来，等指定副本确认追平后再触发正式选举。"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "etcd 的副本掉线后归队，为什么先问票再改任期",
+      "subtitle": "如何让一个副本独自超时，两个健康成员仍能继续写入？",
+      "topic": "分布式系统",
+      "source": "2026-12-22-etcd-raft-prevote.md",
+      "id": "2026-12-22-etcd-raft-prevote",
+      "insight": "先用下一任期试探能否取得多数，票数够了才推进实际任期并发起正式选举。"
     }
   ]
 }

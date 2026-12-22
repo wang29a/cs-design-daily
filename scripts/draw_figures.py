@@ -3326,6 +3326,51 @@ def etcd_transfer_election():
     d.save()
 
 
+def etcd_prevote_rejoin():
+    d = Drawing('etcd-prevote-rejoin', 904, 'C 归队时带回了更高任期', '教学模型 · 关闭预投票 · 向下为先后')
+    rows = [
+        ('C 与 A、B 双向失联', 'A 与 B 在任期 7 提交 209', 'C 的日志还停在 208', WHITE),
+        ('C 连续三次超时并正式参选', '实际任期 7 → 8 → 9 → 10', '每轮只有 C 的 1 票', PEACH),
+        ('网络恢复，C 收到 A 的心跳', '心跳任期 7 小于 C 的 10', 'C 用任期 10 回送 MsgAppResp', PEACH),
+        ('A 收到更高任期的响应', 'A 从领导者退为跟随者', '新写入要等下一次选举', WHITE),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='rust')
+    d.rule(812)
+    d.text(280,849,'C 没有当选，A 仍须处理真实的高任期。',size=21,anchor='middle')
+    d.text(280,882,'208、209 是 Raft 日志索引。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_prevote_two_rounds():
+    d = Drawing('etcd-prevote-two-rounds', 1080, '先拿到预票，再推进实际任期', '教学模型 · 开启预投票 · 向下为先后')
+    rows = [
+        ('C 隔离，三次超时', '每轮都发任期 8 的 MsgPreVote', '实际任期仍为 7，只有 1 张预票', WHITE),
+        ('C 归队，收到 A 的任期 7 心跳', '恢复跟随状态，随后补上 209', 'A 继续在任期 7 领导', GREEN),
+        ('A 停止，B 发起预投票', 'B 与 C 日志均到 209', 'C 同意任期 8，双方实际仍为 7', WHITE),
+        ('B 得到 2 张预票，正式参选', 'B 的实际任期改为 8', 'B 自投并向 C 请求正式票', PEACH),
+        ('C 采用任期 8，正式投给 B', 'B 以 2 张正式票当选', 'B 追加任期 8 的空条目 210', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'多数预票启动竞选，多数正式票决定当选。',size=21,anchor='middle')
+    d.text(280,1058,'正式选举后，B 才能作为领导者追加日志。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3392,7 +3437,8 @@ def main():
                 etcd_learner_voter_gap, etcd_learner_promotion,
                 etcd_snapshot_log_boundary, etcd_snapshot_tail_replay,
                 etcd_pipeline_match_next, etcd_pipeline_full_window,
-                etcd_transfer_catchup, etcd_transfer_election]
+                etcd_transfer_catchup, etcd_transfer_election,
+                etcd_prevote_rejoin, etcd_prevote_two_rounds]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
