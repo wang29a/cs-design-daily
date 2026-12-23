@@ -3371,6 +3371,51 @@ def etcd_prevote_two_rounds():
     d.save()
 
 
+def etcd_quorum_activity_window():
+    d = Drawing('etcd-quorum-activity-window', 1080, '活跃标记每个检查窗口重新收集', '教学模型 · 相邻检查间隔 1 秒 · 向下为先后')
+    rows = [
+        ('t=0，成功检查刚结束', 'A 活跃，B 与 C 标记清零', 'A 仍是任期 7 的领导者', WHITE),
+        ('t=0.2 秒，B 确认日志 210', 'A、B 活跃，C 无回应', 'A 提交并应用 workers=10', GREEN),
+        ('t=0.3 秒，A 与 B、C 隔离', 'A 不再收到任何远端回应', 'B 的真标记留在本轮窗口', PEACH),
+        ('t=1 秒，检查通过', 'A、B 两名活跃，达到 2 / 3', '随后将 B、C 的标记清零', WHITE),
+        ('t=2 秒，检查失败', '只有 A 活跃，只有 1 / 3', 'A 退为跟随者，任期仍为 7', PEACH),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'1 秒处用过的回应，2 秒处不能再算。',size=21,anchor='middle')
+    d.text(280,1058,'时间是教学设定，依赖 tick 按时处理。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_quorum_role_and_commit():
+    d = Drawing('etcd-quorum-role-and-commit', 904, '两侧角色可以暂时不同步', '教学模型 · 向下为先后 · 数字为日志索引')
+    rows = [
+        ('t=0.4 秒，A 追加旧 211', '任期 7，设 workers=11', '只有 A 保存，已应用值仍为 10', PEACH),
+        ('约 t=1.6 秒，B、C 接手', '任期 8，提交空条目 211', '随后提交 212，workers=12', GREEN),
+        ('t=2 秒，A 主动退位', '活跃检查仅有 A 的 1 / 3', 'A 保持任期 7，等待接续', WHITE),
+        ('恢复通信，A 接上 B 的历史', '以任期 8 的 211 替换旧后缀', '再应用到 212，workers=12', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(812)
+    d.text(280,849,'A 的旧 211 始终没有被提交或应用。',size=21,anchor='middle')
+    d.text(280,882,'角色维护与日志提交各有判定条件。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3438,7 +3483,8 @@ def main():
                 etcd_snapshot_log_boundary, etcd_snapshot_tail_replay,
                 etcd_pipeline_match_next, etcd_pipeline_full_window,
                 etcd_transfer_catchup, etcd_transfer_election,
-                etcd_prevote_rejoin, etcd_prevote_two_rounds]
+                etcd_prevote_rejoin, etcd_prevote_two_rounds,
+                etcd_quorum_activity_window, etcd_quorum_role_and_commit]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
