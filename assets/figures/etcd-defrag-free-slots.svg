@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1080" viewBox="0 0 560 1080" role="img" aria-labelledby="title desc">
+<title id="title">清理旧版本，留下可复用的空槽</title><desc id="desc">教学模型 · 每份版本占一槽 · 省略树页</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1080" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">清理旧版本，留下可复用的空槽</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 每份版本占一槽 · 省略树页</text>
+<text x="32" y="118" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">压缩前：总共 12 槽，在用 12 槽</text>
+<rect x="32" y="138" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="163" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 1 · 修订 40</text>
+<text x="44" y="191" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=4</text>
+<rect x="202" y="138" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="163" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 2 · 修订 41</text>
+<text x="214" y="191" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=5</text>
+<rect x="372" y="138" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="163" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 3 · 修订 42</text>
+<text x="384" y="191" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=6</text>
+<rect x="32" y="217" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="242" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 4 · 修订 43</text>
+<text x="44" y="270" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=7</text>
+<rect x="202" y="217" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="242" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 5 · 修订 44</text>
+<text x="214" y="270" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=8</text>
+<rect x="372" y="217" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="242" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 6 · 修订 45</text>
+<text x="384" y="270" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=9</text>
+<rect x="32" y="296" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="321" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 7 · 修订 46</text>
+<text x="44" y="349" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=10</text>
+<rect x="202" y="296" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="321" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 8 · 修订 47</text>
+<text x="214" y="349" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">quota=10</text>
+<rect x="372" y="296" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="321" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 9 · 修订 48</text>
+<text x="384" y="349" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">mode=green</text>
+<rect x="32" y="375" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="400" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 10 · 修订 49</text>
+<text x="44" y="428" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=11</text>
+<rect x="202" y="375" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="400" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 11 · 修订 50</text>
+<text x="214" y="428" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">quota=11</text>
+<rect x="372" y="375" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="400" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 12 · 修订 51</text>
+<text x="384" y="428" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">mode=drain</text>
+<path d="M 280 463 L 280 495" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<text x="32" y="530" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">压缩到 48：总共 12 槽，在用 6 槽</text>
+<rect x="32" y="550" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="575" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 1 · 空闲</text>
+<text x="44" y="603" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="202" y="550" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="575" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 2 · 空闲</text>
+<text x="214" y="603" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="372" y="550" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="575" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 3 · 空闲</text>
+<text x="384" y="603" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="32" y="629" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="654" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 4 · 空闲</text>
+<text x="44" y="682" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="202" y="629" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="654" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 5 · 空闲</text>
+<text x="214" y="682" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="372" y="629" width="156" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="654" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 6 · 空闲</text>
+<text x="384" y="682" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">可以复用</text>
+<rect x="32" y="708" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="733" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 7 · 修订 46</text>
+<text x="44" y="761" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=10</text>
+<rect x="202" y="708" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="733" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 8 · 修订 47</text>
+<text x="214" y="761" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">quota=10</text>
+<rect x="372" y="708" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="733" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 9 · 修订 48</text>
+<text x="384" y="761" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">mode=green</text>
+<rect x="32" y="787" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="812" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 10 · 修订 49</text>
+<text x="44" y="840" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=11</text>
+<rect x="202" y="787" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="214" y="812" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 11 · 修订 50</text>
+<text x="214" y="840" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">quota=11</text>
+<rect x="372" y="787" width="156" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="384" y="812" fill="#5b6877" font-size="19" font-weight="400" text-anchor="start">槽 12 · 修订 51</text>
+<text x="384" y="840" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">mode=drain</text>
+<rect x="32" y="888" width="496" height="92" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="922" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">接着写修订 52：workers=12</text>
+<text x="50" y="958" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">可复用槽 1，总共 12 槽，在用 7 槽</text>
+<path d="M 32 1000 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1035" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">空闲槽仍属于旧库所占的空间。</text>
+<text x="280" y="1065" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">槽位分布只作教学，真实页可能重排。</text>
+</g>
+</svg>

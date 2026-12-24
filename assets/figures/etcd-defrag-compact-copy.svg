@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1060" viewBox="0 0 560 1060" role="img" aria-labelledby="title desc">
+<title id="title">把留下的七份版本写进新库</title><desc id="desc">教学模型 · 箭头表示复制同一份版本</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1060" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">把留下的七份版本写进新库</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 箭头表示复制同一份版本</text>
+<text x="32" y="122" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">旧库 · 12 槽</text>
+<text x="342" y="122" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">新库 · 7 槽</text>
+<rect x="32" y="143" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="143" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="168" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 7 · 修订 46</text>
+<text x="44" y="196" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=10</text>
+<text x="354" y="168" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 1 · 修订 46</text>
+<text x="354" y="196" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=10</text>
+<path d="M 219 177 L 329 177" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="225" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="225" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="250" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 8 · 修订 47</text>
+<text x="44" y="278" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">quota=10</text>
+<text x="354" y="250" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 2 · 修订 47</text>
+<text x="354" y="278" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">quota=10</text>
+<path d="M 219 259 L 329 259" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="307" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="307" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="332" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 9 · 修订 48</text>
+<text x="44" y="360" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">mode=green</text>
+<text x="354" y="332" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 3 · 修订 48</text>
+<text x="354" y="360" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">mode=green</text>
+<path d="M 219 341 L 329 341" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="389" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="389" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="414" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 10 · 修订 49</text>
+<text x="44" y="442" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=11</text>
+<text x="354" y="414" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 4 · 修订 49</text>
+<text x="354" y="442" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=11</text>
+<path d="M 219 423 L 329 423" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="471" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="471" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="496" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 11 · 修订 50</text>
+<text x="44" y="524" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">quota=11</text>
+<text x="354" y="496" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 5 · 修订 50</text>
+<text x="354" y="524" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">quota=11</text>
+<path d="M 219 505 L 329 505" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="553" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="553" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="578" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 12 · 修订 51</text>
+<text x="44" y="606" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">mode=drain</text>
+<text x="354" y="578" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 6 · 修订 51</text>
+<text x="354" y="606" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">mode=drain</text>
+<path d="M 219 587 L 329 587" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="635" width="176" height="67" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<rect x="342" y="635" width="186" height="67" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="44" y="660" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 1 · 修订 52</text>
+<text x="44" y="688" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=12</text>
+<text x="354" y="660" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">槽 7 · 修订 52</text>
+<text x="354" y="688" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=12</text>
+<path d="M 219 669 L 329 669" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="748" width="496" height="94" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="782" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">查询修订 49，整理前后相同</text>
+<text x="50" y="819" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=11，quota=10，mode=green</text>
+<rect x="32" y="862" width="496" height="94" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="896" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">当前修订 52，整理前后相同</text>
+<text x="50" y="933" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=12，quota=11，mode=drain</text>
+<path d="M 32 980 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1015" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">复制完成，再替换文件并重新打开。</text>
+<text x="280" y="1045" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">重建期间旧库与临时新库同时占空间。</text>
+</g>
+</svg>

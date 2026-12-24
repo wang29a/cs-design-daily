@@ -656,6 +656,15 @@
       "source": "2026-12-23-etcd-check-quorum.md",
       "id": "2026-12-23-etcd-check-quorum",
       "insight": "让已有回应留下会在检查后清零的活跃记录，领导者据此定期放弃无法继续取得多数支持的角色。"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "etcd 删掉旧版本，为什么数据库文件还没变小",
+      "subtitle": "历史清理释放的空间怎样再次使用，什么时候才值得重建文件？",
+      "topic": "数据库与存储",
+      "source": "2026-12-24-etcd-compaction-defrag.md",
+      "id": "2026-12-24-etcd-compaction-defrag",
+      "insight": "先把无须保留的版本清掉，让空闲空间留给后续写入，再用独立的紧凑重建把这部分容量归还文件系统。"
     }
   ]
 }

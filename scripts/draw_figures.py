@@ -3416,6 +3416,73 @@ def etcd_quorum_role_and_commit():
     d.save()
 
 
+def etcd_defrag_free_slots():
+    d = Drawing('etcd-defrag-free-slots', 1080, '清理旧版本，留下可复用的空槽', '教学模型 · 每份版本占一槽 · 省略树页')
+    versions = [
+        (40, 'workers=4'), (41, 'workers=5'), (42, 'workers=6'),
+        (43, 'workers=7'), (44, 'workers=8'), (45, 'workers=9'),
+        (46, 'workers=10'), (47, 'quota=10'), (48, 'mode=green'),
+        (49, 'workers=11'), (50, 'quota=11'), (51, 'mode=drain'),
+    ]
+    d.text(32, 118, '压缩前：总共 12 槽，在用 12 槽', size=23, weight=600)
+    for i, (rev, value) in enumerate(versions):
+        x = 32 + 170 * (i % 3)
+        y = 138 + 79 * (i // 3)
+        d.rect(x, y, 156, 67, WHITE)
+        d.text(x+12, y+25, f'槽 {i+1} · 修订 {rev}', size=19, color=MUTED)
+        d.text(x+12, y+53, value, size=21)
+    d.arrow([(280, 463), (280, 495)], color='teal')
+    d.text(32, 530, '压缩到 48：总共 12 槽，在用 6 槽', size=23, weight=600)
+    for i, (rev, value) in enumerate(versions):
+        x = 32 + 170 * (i % 3)
+        y = 550 + 79 * (i // 3)
+        d.rect(x, y, 156, 67, GREEN if i < 6 else WHITE)
+        label = f'槽 {i+1} · 空闲' if i < 6 else f'槽 {i+1} · 修订 {rev}'
+        d.text(x+12, y+25, label, size=19, color=MUTED)
+        d.text(x+12, y+53, '可以复用' if i < 6 else value, size=21)
+    d.rect(32, 888, 496, 92, PEACH)
+    d.text(50, 922, '接着写修订 52：workers=12', size=23, weight=600)
+    d.text(50, 958, '可复用槽 1，总共 12 槽，在用 7 槽', size=22)
+    d.rule(1000)
+    d.text(280, 1035, '空闲槽仍属于旧库所占的空间。', size=22, anchor='middle')
+    d.text(280, 1065, '槽位分布只作教学，真实页可能重排。', size=21, color=MUTED, anchor='middle')
+    d.save()
+
+
+def etcd_defrag_compact_copy():
+    d = Drawing('etcd-defrag-compact-copy', 1060, '把留下的七份版本写进新库', '教学模型 · 箭头表示复制同一份版本')
+    d.text(32, 122, '旧库 · 12 槽', size=24, weight=600)
+    d.text(342, 122, '新库 · 7 槽', size=24, weight=600)
+    kept = [
+        (7, 46, 'workers=10'),
+        (8, 47, 'quota=10'),
+        (9, 48, 'mode=green'),
+        (10, 49, 'workers=11'),
+        (11, 50, 'quota=11'),
+        (12, 51, 'mode=drain'),
+        (1, 52, 'workers=12'),
+    ]
+    for i, (old_slot, rev, value) in enumerate(kept):
+        y = 143 + 82 * i
+        d.rect(32, y, 176, 67, WHITE)
+        d.rect(342, y, 186, 67, GREEN)
+        d.text(44, y+25, f'槽 {old_slot} · 修订 {rev}', size=20, color=MUTED)
+        d.text(44, y+53, value, size=22)
+        d.text(354, y+25, f'槽 {i+1} · 修订 {rev}', size=20, color=MUTED)
+        d.text(354, y+53, value, size=22)
+        d.arrow([(219, y+34), (329, y+34)], color='teal')
+    d.rect(32, 748, 496, 94, WHITE)
+    d.text(50, 782, '查询修订 49，整理前后相同', size=23, weight=600)
+    d.text(50, 819, 'workers=11，quota=10，mode=green', size=21)
+    d.rect(32, 862, 496, 94, GREEN)
+    d.text(50, 896, '当前修订 52，整理前后相同', size=23, weight=600)
+    d.text(50, 933, 'workers=12，quota=11，mode=drain', size=21)
+    d.rule(980)
+    d.text(280, 1015, '复制完成，再替换文件并重新打开。', size=22, anchor='middle')
+    d.text(280, 1045, '重建期间旧库与临时新库同时占空间。', size=21, color=MUTED, anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3484,7 +3551,8 @@ def main():
                 etcd_pipeline_match_next, etcd_pipeline_full_window,
                 etcd_transfer_catchup, etcd_transfer_election,
                 etcd_prevote_rejoin, etcd_prevote_two_rounds,
-                etcd_quorum_activity_window, etcd_quorum_role_and_commit]
+                etcd_quorum_activity_window, etcd_quorum_role_and_commit,
+                etcd_defrag_free_slots, etcd_defrag_compact_copy]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
