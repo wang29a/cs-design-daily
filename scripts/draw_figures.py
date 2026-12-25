@@ -3483,6 +3483,57 @@ def etcd_defrag_compact_copy():
     d.save()
 
 
+def etcd_cindex_shared_commit():
+    d = Drawing('etcd-cindex-shared-commit', 904, '修改与进度进入同一后端事务', '教学模型 · 普通 v3 Put · 向下为先后')
+    rows = [
+        ('后端最初已落盘到 c=500', 'workers=12，KV revision=52', 'Raft 日志索引与键值修订分开计数', WHITE),
+        ('日志 501 已提交并保存于 WAL', '任期 9，Put workers=13', '后端仍可以停在旧的批次边界', WHITE),
+        ('应用 Put，提交前并入进度', '新值为 13，KV revision=53', '同一事务写入 c=501、任期 9', PEACH),
+        ('提交这一份后端事务', 'workers=13，KV revision=53', '数据与 c=501 一起成为恢复依据', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(812)
+    d.text(280,849,'c 是后端承接到的 Raft 日志索引。',size=21,anchor='middle')
+    d.text(280,882,'内存中已执行与后端批次已落盘有各自时刻。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def etcd_cindex_replay_two_cases():
+    d = Drawing('etcd-cindex-replay-two-cases', 1000, '恢复后，用落盘的进度决定重放', '教学模型 · 两侧 WAL 都仍保存日志 501')
+    d.text(32, 125, '后端提交前崩溃', size=23, weight=600)
+    d.text(292, 125, '后端提交后崩溃', size=23, weight=600)
+    rows = [
+        (156, '恢复出旧后端', ['c=500', 'workers=12', 'KV revision=52'],
+              '恢复出新后端', ['c=501', 'workers=13', 'KV revision=53']),
+        (368, '处理日志 501', ['501 > 500', '执行这条 Put', 'KV revision 到 53'],
+              '处理日志 501', ['501 ≤ 501', '跳过 v3 键值修改', 'KV revision 仍为 53']),
+        (580, '数据与进度提交', ['c=501', 'workers=13', 'KV revision=53'],
+              '保留已有结果', ['c=501', 'workers=13', 'KV revision=53']),
+    ]
+    for y, lt, ls, rt, rs in rows:
+        for x, title, lines in [(32, lt, ls), (292, rt, rs)]:
+            d.rect(x, y, 236, 168, GREEN if y == 580 else WHITE)
+            d.text(x+16, y+32, title, size=22, weight=600)
+            for j, line in enumerate(lines):
+                d.text(x+16, y+71+j*34, line, size=21)
+        if y < 580:
+            d.arrow([(150, y+177), (150, y+200)], color='teal')
+            d.arrow([(410, y+177), (410, y+200)], color='teal')
+    d.rect(32, 800, 496, 98, PEACH)
+    d.text(50, 836, '恢复结束，两侧均为修订 53', size=23, weight=600)
+    d.text(50, 875, '同一条日志没有再生成修订 54', size=22)
+    d.rule(928)
+    d.text(280,965,'判断依据是恢复后的后端及其进度。',size=22,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3552,7 +3603,8 @@ def main():
                 etcd_transfer_catchup, etcd_transfer_election,
                 etcd_prevote_rejoin, etcd_prevote_two_rounds,
                 etcd_quorum_activity_window, etcd_quorum_role_and_commit,
-                etcd_defrag_free_slots, etcd_defrag_compact_copy]
+                etcd_defrag_free_slots, etcd_defrag_compact_copy,
+                etcd_cindex_shared_commit, etcd_cindex_replay_two_cases]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

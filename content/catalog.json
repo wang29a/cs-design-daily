@@ -665,6 +665,15 @@
       "source": "2026-12-24-etcd-compaction-defrag.md",
       "id": "2026-12-24-etcd-compaction-defrag",
       "insight": "先把无须保留的版本清掉，让空闲空间留给后续写入，再用独立的紧凑重建把这部分容量归还文件系统。"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "etcd 重启重放日志，怎样跳过已经落盘的修改",
+      "subtitle": "同一条 Put 可能同时存在于 WAL 与后端，恢复怎样避免多生成一次修订？",
+      "topic": "数据库与存储",
+      "source": "2026-12-25-etcd-consistent-index-replay.md",
+      "id": "2026-12-25-etcd-consistent-index-replay",
+      "insight": "把后端修改与它承接到的日志位置在同一事务中持久化，恢复时依据成套状态决定哪些日志仍需应用。"
     }
   ]
 }

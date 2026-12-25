@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1000" viewBox="0 0 560 1000" role="img" aria-labelledby="title desc">
+<title id="title">恢复后，用落盘的进度决定重放</title><desc id="desc">教学模型 · 两侧 WAL 都仍保存日志 501</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1000" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">恢复后，用落盘的进度决定重放</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 两侧 WAL 都仍保存日志 501</text>
+<text x="32" y="125" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">后端提交前崩溃</text>
+<text x="292" y="125" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">后端提交后崩溃</text>
+<rect x="32" y="156" width="236" height="168" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="188" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">恢复出旧后端</text>
+<text x="48" y="227" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">c=500</text>
+<text x="48" y="261" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=12</text>
+<text x="48" y="295" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=52</text>
+<rect x="292" y="156" width="236" height="168" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="188" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">恢复出新后端</text>
+<text x="308" y="227" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">c=501</text>
+<text x="308" y="261" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=13</text>
+<text x="308" y="295" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=53</text>
+<path d="M 150 333 L 150 356" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 410 333 L 410 356" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="368" width="236" height="168" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="400" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">处理日志 501</text>
+<text x="48" y="439" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">501 &gt; 500</text>
+<text x="48" y="473" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">执行这条 Put</text>
+<text x="48" y="507" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision 到 53</text>
+<rect x="292" y="368" width="236" height="168" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="400" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">处理日志 501</text>
+<text x="308" y="439" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">501 ≤ 501</text>
+<text x="308" y="473" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">跳过 v3 键值修改</text>
+<text x="308" y="507" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision 仍为 53</text>
+<path d="M 150 545 L 150 568" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 410 545 L 410 568" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="580" width="236" height="168" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="612" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">数据与进度提交</text>
+<text x="48" y="651" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">c=501</text>
+<text x="48" y="685" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=13</text>
+<text x="48" y="719" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=53</text>
+<rect x="292" y="580" width="236" height="168" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="612" fill="#18283b" font-size="22" font-weight="600" text-anchor="start">保留已有结果</text>
+<text x="308" y="651" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">c=501</text>
+<text x="308" y="685" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">workers=13</text>
+<text x="308" y="719" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=53</text>
+<rect x="32" y="800" width="496" height="98" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="836" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">恢复结束，两侧均为修订 53</text>
+<text x="50" y="875" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">同一条日志没有再生成修订 54</text>
+<path d="M 32 928 H 528" stroke="#d9dfdc"/>
+<text x="280" y="965" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">判断依据是恢复后的后端及其进度。</text>
+</g>
+</svg>
