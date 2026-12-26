@@ -3534,6 +3534,77 @@ def etcd_cindex_replay_two_cases():
     d.save()
 
 
+def bbolt_meta_cow_roots():
+    d = Drawing('bbolt-meta-cow-roots', 1050, '旧根继续可读，新根另行准备', '教学模型 · 实线为页面引用 · 虚线为待发布')
+    d.text(32, 119, '当前有效入口选择旧树', size=24, weight=600)
+    d.rect(32, 140, 184, 90, WHITE)
+    d.text(48, 174, 'M0 · 事务 40', size=23, weight=600)
+    d.text(48, 211, '根为页 10', size=22)
+    d.rect(296, 140, 232, 90, WHITE)
+    d.text(312, 174, '目录根页 10', size=23, weight=600)
+    d.text(312, 211, '版本→20，进度→30', size=20)
+    d.arrow([(226, 185), (284, 185)], color='ink')
+    d.arrow([(412, 238), (412, 255), (150, 255), (150, 273)], color='ink')
+    d.arrow([(412, 238), (412, 273)], color='ink')
+    d.rect(32, 285, 236, 112, WHITE)
+    d.text(48, 319, '版本页 20', size=23, weight=600)
+    d.text(48, 354, 'workers=12', size=22)
+    d.text(48, 383, 'KV revision=52', size=21)
+    d.rect(292, 285, 236, 112, WHITE)
+    d.text(308, 319, '进度页 30', size=23, weight=600)
+    d.text(308, 354, 'c=500', size=22)
+    d.text(308, 383, '任期 9', size=21)
+    d.rule(441)
+    d.text(32, 487, '新树先准备，M1 随后发布', size=24, weight=600)
+    d.rect(32, 510, 184, 90, PEACH, dash=True)
+    d.text(48, 544, '待写 M1', size=23, weight=600)
+    d.text(48, 581, '事务 41，根 11', size=21)
+    d.rect(296, 510, 232, 90, GREEN)
+    d.text(312, 544, '新目录根页 11', size=23, weight=600)
+    d.text(312, 581, '版本→21，进度→31', size=20)
+    d.arrow([(226, 555), (284, 555)], color='rust', dash=True)
+    d.arrow([(412, 608), (412, 625), (150, 625), (150, 643)], color='teal')
+    d.arrow([(412, 608), (412, 643)], color='teal')
+    d.rect(32, 655, 236, 112, GREEN)
+    d.text(48, 689, '新版本页 21', size=23, weight=600)
+    d.text(48, 724, '新增值 13 的版本', size=22)
+    d.text(48, 753, 'KV revision=53', size=21)
+    d.rect(292, 655, 236, 112, GREEN)
+    d.text(308, 689, '新进度页 31', size=23, weight=600)
+    d.text(308, 724, 'c=501', size=22)
+    d.text(308, 753, '任期 9', size=21)
+    d.rect(32, 815, 496, 96, WHITE)
+    d.text(50, 850, 'M0 仍指向旧根 10', size=24, weight=600)
+    d.text(50, 888, '旧页 10、20、30 仍解释原来的版本', size=22)
+    d.rule(955)
+    d.text(280, 993, 'c 是 etcd 的 consistent_index。', size=22, anchor='middle')
+    d.text(280, 1025, '页号作教学，省略其他分支与元数据字段。', size=20, color=MUTED, anchor='middle')
+    d.save()
+
+
+def bbolt_meta_sync_order():
+    d = Drawing('bbolt-meta-sync-order', 1080, '先同步新树，再同步新入口', '教学模型 · 正常同步配置 · 向下为先后')
+    rows = [
+        ('提交前，M0 有效且较新', 'M0：事务 40，根 10', 'M1 仍是较早的事务 39', WHITE),
+        ('写出新版本的页面', '新页 21、31 与目录根页 11', 'M0 继续保留完整的旧入口', WHITE),
+        ('完成第一次同步', '新树的页面已可靠保存', '此刻中断，仍可选择 M0', GREEN),
+        ('向 M1 写事务 41、根 11', '通过验证且较新 → 选择 M1', 'M1 未通过验证 → 回退到 M0', PEACH),
+        ('完成第二次同步，提交成功', '事务 41 的入口已可靠保存', '新树包含值 13、修订 53、c=501', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + 176 * i
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y+34, title, size=24, weight=600)
+        d.text(50, y+76, state, size=23)
+        d.text(50, y+112, detail, size=22, color=MUTED)
+        if i < len(rows)-1:
+            d.arrow([(280, y+142), (280, y+164)], color='teal')
+    d.rule(988)
+    d.text(280,1025,'恢复选择有效元数据页中事务号最大的。',size=21,anchor='middle')
+    d.text(280,1058,'新入口引用的页面须在它之前可靠保存。',size=21,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3604,7 +3675,8 @@ def main():
                 etcd_prevote_rejoin, etcd_prevote_two_rounds,
                 etcd_quorum_activity_window, etcd_quorum_role_and_commit,
                 etcd_defrag_free_slots, etcd_defrag_compact_copy,
-                etcd_cindex_shared_commit, etcd_cindex_replay_two_cases]
+                etcd_cindex_shared_commit, etcd_cindex_replay_two_cases,
+                bbolt_meta_cow_roots, bbolt_meta_sync_order]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1080" viewBox="0 0 560 1080" role="img" aria-labelledby="title desc">
+<title id="title">先同步新树，再同步新入口</title><desc id="desc">教学模型 · 正常同步配置 · 向下为先后</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1080" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">先同步新树，再同步新入口</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 正常同步配置 · 向下为先后</text>
+<rect x="32" y="112" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">提交前，M0 有效且较新</text>
+<text x="50" y="188" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">M0：事务 40，根 10</text>
+<text x="50" y="224" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">M1 仍是较早的事务 39</text>
+<path d="M 280 254 L 280 276" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="288" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="322" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">写出新版本的页面</text>
+<text x="50" y="364" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">新页 21、31 与目录根页 11</text>
+<text x="50" y="400" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">M0 继续保留完整的旧入口</text>
+<path d="M 280 430 L 280 452" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="464" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="498" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">完成第一次同步</text>
+<text x="50" y="540" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">新树的页面已可靠保存</text>
+<text x="50" y="576" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">此刻中断，仍可选择 M0</text>
+<path d="M 280 606 L 280 628" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="640" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="674" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">向 M1 写事务 41、根 11</text>
+<text x="50" y="716" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">通过验证且较新 → 选择 M1</text>
+<text x="50" y="752" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">M1 未通过验证 → 回退到 M0</text>
+<path d="M 280 782 L 280 804" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="816" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">完成第二次同步，提交成功</text>
+<text x="50" y="892" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">事务 41 的入口已可靠保存</text>
+<text x="50" y="928" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">新树包含值 13、修订 53、c=501</text>
+<path d="M 32 988 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1025" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">恢复选择有效元数据页中事务号最大的。</text>
+<text x="280" y="1058" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">新入口引用的页面须在它之前可靠保存。</text>
+</g>
+</svg>

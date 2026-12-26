@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1050" viewBox="0 0 560 1050" role="img" aria-labelledby="title desc">
+<title id="title">旧根继续可读，新根另行准备</title><desc id="desc">教学模型 · 实线为页面引用 · 虚线为待发布</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1050" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">旧根继续可读，新根另行准备</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 实线为页面引用 · 虚线为待发布</text>
+<text x="32" y="119" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">当前有效入口选择旧树</text>
+<rect x="32" y="140" width="184" height="90" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="174" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">M0 · 事务 40</text>
+<text x="48" y="211" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">根为页 10</text>
+<rect x="296" y="140" width="232" height="90" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="312" y="174" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">目录根页 10</text>
+<text x="312" y="211" fill="#18283b" font-size="20" font-weight="400" text-anchor="start">版本→20，进度→30</text>
+<path d="M 226 185 L 284 185" fill="none" stroke="#18283b" stroke-width="2.5" marker-end="url(#ink)"/>
+<path d="M 412 238 L 412 255 L 150 255 L 150 273" fill="none" stroke="#18283b" stroke-width="2.5" marker-end="url(#ink)"/>
+<path d="M 412 238 L 412 273" fill="none" stroke="#18283b" stroke-width="2.5" marker-end="url(#ink)"/>
+<rect x="32" y="285" width="236" height="112" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="319" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">版本页 20</text>
+<text x="48" y="354" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">workers=12</text>
+<text x="48" y="383" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=52</text>
+<rect x="292" y="285" width="236" height="112" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="319" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">进度页 30</text>
+<text x="308" y="354" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">c=500</text>
+<text x="308" y="383" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">任期 9</text>
+<path d="M 32 441 H 528" stroke="#d9dfdc"/>
+<text x="32" y="487" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">新树先准备，M1 随后发布</text>
+<rect x="32" y="510" width="184" height="90" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="48" y="544" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">待写 M1</text>
+<text x="48" y="581" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">事务 41，根 11</text>
+<rect x="296" y="510" width="232" height="90" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="312" y="544" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">新目录根页 11</text>
+<text x="312" y="581" fill="#18283b" font-size="20" font-weight="400" text-anchor="start">版本→21，进度→31</text>
+<path d="M 226 555 L 284 555" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)" stroke-dasharray="7 5"/>
+<path d="M 412 608 L 412 625 L 150 625 L 150 643" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 412 608 L 412 643" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="655" width="236" height="112" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="689" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">新版本页 21</text>
+<text x="48" y="724" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">新增值 13 的版本</text>
+<text x="48" y="753" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">KV revision=53</text>
+<rect x="292" y="655" width="236" height="112" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="689" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">新进度页 31</text>
+<text x="308" y="724" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">c=501</text>
+<text x="308" y="753" fill="#18283b" font-size="21" font-weight="400" text-anchor="start">任期 9</text>
+<rect x="32" y="815" width="496" height="96" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">M0 仍指向旧根 10</text>
+<text x="50" y="888" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">旧页 10、20、30 仍解释原来的版本</text>
+<path d="M 32 955 H 528" stroke="#d9dfdc"/>
+<text x="280" y="993" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">c 是 etcd 的 consistent_index。</text>
+<text x="280" y="1025" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">页号作教学，省略其他分支与元数据字段。</text>
+</g>
+</svg>

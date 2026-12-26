@@ -674,6 +674,15 @@
       "source": "2026-12-25-etcd-consistent-index-replay.md",
       "id": "2026-12-25-etcd-consistent-index-replay",
       "insight": "把后端修改与它承接到的日志位置在同一事务中持久化，恢复时依据成套状态决定哪些日志仍需应用。"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "bbolt 写新数据，为什么最后才切换一页元数据",
+      "subtitle": "多个页面不能同时写完，恢复怎样选择完整的一份数据库？",
+      "topic": "数据库与存储",
+      "source": "2026-12-26-bbolt-meta-page-commit.md",
+      "id": "2026-12-26-bbolt-meta-page-commit",
+      "insight": "先写时复制并同步新树，再轮换发布带事务号与校验的入口，让恢复能选择完整版本。"
     }
   ]
 }
