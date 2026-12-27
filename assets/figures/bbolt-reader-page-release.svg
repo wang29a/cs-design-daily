@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1090" viewBox="0 0 560 1090" role="img" aria-labelledby="title desc">
+<title id="title">页 20：退出当前树，还不能复用</title><desc id="desc">教学模型 · 向下为时间 · 其他读者不阻挡释放</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1090" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">页 20：退出当前树，还不能复用</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 向下为时间 · 其他读者不阻挡释放</text>
+<rect x="32" y="112" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① S40 固定事务 40</text>
+<text x="50" y="188" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">页 20：workers=12，修订 52</text>
+<text x="50" y="224" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">只读视图仍可能访问它</text>
+<path d="M 280 254 L 280 276" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="288" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="322" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">② 事务 41 改用新页 21</text>
+<text x="50" y="364" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">页 20 → pending（待释放）</text>
+<text x="50" y="400" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">退出当前树；S40 仍未读完</text>
+<path d="M 280 430 L 280 452" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="464" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="498" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">③ 复制返回，关闭 S40</text>
+<text x="50" y="540" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">只读事务 Rollback：结束视图</text>
+<text x="50" y="576" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">撤销这个读者的保留要求</text>
+<path d="M 280 606 L 280 628" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="640" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="674" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">④ 后续写事务检查 pending</text>
+<text x="50" y="716" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">满足读者边界 → 可分配</text>
+<text x="50" y="752" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">实现可能保守延后，非立即回收</text>
+<path d="M 280 782 L 280 804" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="816" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">⑤ 新写入可以重用页 20</text>
+<text x="50" y="892" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">把这个位置存放为新页面</text>
+<text x="50" y="928" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">复用空间，不等于缩短文件</text>
+<path d="M 32 989 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1028" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">仍可能读取旧页的快照未结束 → 不能重用</text>
+<text x="280" y="1063" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">图不表示复制期间原文件的所有字节冻结。</text>
+</g>
+</svg>

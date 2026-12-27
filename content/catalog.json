@@ -683,6 +683,15 @@
       "source": "2026-12-26-bbolt-meta-page-commit.md",
       "id": "2026-12-26-bbolt-meta-page-commit",
       "insight": "先写时复制并同步新树，再轮换发布带事务号与校验的入口，让恢复能选择完整版本。"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "etcd 导出快照时，为什么写入还在继续，文件却可能变大",
+      "subtitle": "沿着一个只读事务，追踪旧页从退出当前树到允许复用的边界",
+      "topic": "数据库与存储",
+      "source": "2026-12-27-etcd-snapshot-reader-pages.md",
+      "id": "2026-12-27-etcd-snapshot-reader-pages",
+      "insight": "固定旧根还不够，分配器必须等旧读者离开才重用页面；并发的代价落在空间与读事务生命周期上。"
     }
   ]
 }

@@ -3605,6 +3605,69 @@ def bbolt_meta_sync_order():
     d.save()
 
 
+def bbolt_reader_snapshot_roots():
+    d = Drawing('bbolt-reader-snapshot-roots', 1030, '新读者换根，旧读者保留自己的树', '教学模型 · 箭头为引用 · 两个视图同时存在')
+    d.text(32, 120, 'S40：快照只读事务，仍固定事务 40', size=23, weight=600)
+    d.card(32, 144, 184, 86, 'S40 的入口', '保存根页号 10', size=23)
+    d.card(296, 144, 232, 86, '根页 10', '版本→20，进度→30', PEACH, size=24)
+    d.arrow([(224, 187), (284, 187)], color='rust')
+    d.arrow([(412, 238), (412, 254), (150, 254), (150, 273)], color='rust')
+    d.arrow([(412, 238), (412, 273)], color='rust')
+    d.rect(32, 285, 236, 112, PEACH)
+    d.text(48, 320, '版本页 20', size=24, weight=600)
+    d.text(48, 356, 'workers=12', size=23)
+    d.text(48, 385, 'KV revision=52', size=21)
+    d.rect(292, 285, 236, 112, PEACH)
+    d.text(308, 320, '进度页 30', size=24, weight=600)
+    d.text(308, 356, 'c=500', size=23)
+    d.text(308, 385, '任期 9', size=21)
+    d.text(280, 434, '旧页 10、20、30：待释放，不能重用', size=23, color=RUST, anchor='middle')
+    d.rule(469)
+    d.text(32, 511, '当前入口：事务 41 已提交', size=24, weight=600)
+    d.card(32, 535, 184, 86, '新读者的入口', '采用根页号 11', size=22)
+    d.card(296, 535, 232, 86, '根页 11', '版本→21，进度→31', GREEN, size=24)
+    d.arrow([(224, 578), (284, 578)], color='teal')
+    d.arrow([(412, 629), (412, 645), (150, 645), (150, 664)], color='teal')
+    d.arrow([(412, 629), (412, 664)], color='teal')
+    d.rect(32, 676, 236, 112, GREEN)
+    d.text(48, 711, '版本页 21', size=24, weight=600)
+    d.text(48, 747, '新增 workers=13', size=22)
+    d.text(48, 776, 'KV revision=53', size=21)
+    d.rect(292, 676, 236, 112, GREEN)
+    d.text(308, 711, '进度页 31', size=24, weight=600)
+    d.text(308, 747, 'c=501', size=23)
+    d.text(308, 776, '任期 9', size=21)
+    d.rect(32, 829, 496, 90, WHITE)
+    d.text(280, 863, '当前树不再引用 ≠ 所有读者都已离开', size=23, weight=600, anchor='middle')
+    d.text(280, 899, 'S40 仍可能沿根 10 访问页 20。', size=22, anchor='middle')
+    d.rule(952)
+    d.text(280, 987, 'c 为 consistent_index；省略其他树分支。', size=21, color=MUTED, anchor='middle')
+    d.save()
+
+
+def bbolt_reader_page_release():
+    d = Drawing('bbolt-reader-page-release', 1090, '页 20：退出当前树，还不能复用', '教学模型 · 向下为时间 · 其他读者不阻挡释放')
+    rows = [
+        ('① S40 固定事务 40', '页 20：workers=12，修订 52', '只读视图仍可能访问它', WHITE),
+        ('② 事务 41 改用新页 21', '页 20 → pending（待释放）', '退出当前树；S40 仍未读完', PEACH),
+        ('③ 复制返回，关闭 S40', '只读事务 Rollback：结束视图', '撤销这个读者的保留要求', WHITE),
+        ('④ 后续写事务检查 pending', '满足读者边界 → 可分配', '实现可能保守延后，非立即回收', GREEN),
+        ('⑤ 新写入可以重用页 20', '把这个位置存放为新页面', '复用空间，不等于缩短文件', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + i * 176
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y + 34, title, size=24, weight=600)
+        d.text(50, y + 76, state, size=23)
+        d.text(50, y + 112, detail, size=22, color=MUTED)
+        if i < len(rows) - 1:
+            d.arrow([(280, y + 142), (280, y + 164)], color='teal')
+    d.rule(989)
+    d.text(280, 1028, '仍可能读取旧页的快照未结束 → 不能重用', size=22, anchor='middle')
+    d.text(280, 1063, '图不表示复制期间原文件的所有字节冻结。', size=20, color=MUTED, anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3676,7 +3739,8 @@ def main():
                 etcd_quorum_activity_window, etcd_quorum_role_and_commit,
                 etcd_defrag_free_slots, etcd_defrag_compact_copy,
                 etcd_cindex_shared_commit, etcd_cindex_replay_two_cases,
-                bbolt_meta_cow_roots, bbolt_meta_sync_order]
+                bbolt_meta_cow_roots, bbolt_meta_sync_order,
+                bbolt_reader_snapshot_roots, bbolt_reader_page_release]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
