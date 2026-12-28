@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="950" viewBox="0 0 560 950" role="img" aria-labelledby="title desc">
+<title id="title">索引选版本，缓冲补齐新记录</title><desc id="desc">教学模型 · 箭头为查找顺序 · 点查修订键</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="950" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">索引选版本，缓冲补齐新记录</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 箭头为查找顺序 · 点查修订键</text>
+<rect x="32" y="112" width="496" height="100" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">① 读取 R53：查询 workers</text>
+<text x="280.0" y="177" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">固定当前 KV 修订 53</text>
+<path d="M 280 219 L 280 240" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="250" width="496" height="100" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="284" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">② 内存索引选出 (53,0)</text>
+<text x="280.0" y="315" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">主修订 53，子修订 0</text>
+<path d="M 280 357 L 280 378" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="388" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="422" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">③ 先查读取缓冲 Δ53</text>
+<text x="280.0" y="453" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">命中 (53,0)：workers=13</text>
+<path d="M 280 511 L 280 532" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="542" width="496" height="88" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="576" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">返回 13</text>
+<text x="280.0" y="607" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">这次点查不必进入 B40</text>
+<path d="M 32 676 H 528" stroke="#d9dfdc"/>
+<rect x="32" y="703" width="496" height="124" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="739" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">同一组合中的基底 B40</text>
+<text x="50" y="777" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">含 (52,0)：workers=12</text>
+<text x="50" y="811" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">尚无 (53,0)，无法单独回答 R53</text>
+<text x="280" y="875" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">R53 使用：B40 ＋ Δ53</text>
+<text x="280" y="915" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">40 是 bbolt 事务号；53 是 KV 主修订。</text>
+</g>
+</svg>

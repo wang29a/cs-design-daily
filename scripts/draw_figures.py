@@ -3668,6 +3668,52 @@ def bbolt_reader_page_release():
     d.save()
 
 
+def etcd_buffer_read_lookup():
+    d = Drawing('etcd-buffer-read-lookup', 950, '索引选版本，缓冲补齐新记录', '教学模型 · 箭头为查找顺序 · 点查修订键')
+    rows = [
+        (112, 100, '① 读取 R53：查询 workers', '固定当前 KV 修订 53', WHITE),
+        (250, 100, '② 内存索引选出 (53,0)', '主修订 53，子修订 0', WHITE),
+        (388, 116, '③ 先查读取缓冲 Δ53', '命中 (53,0)：workers=13', GREEN),
+        (542, 88, '返回 13', '这次点查不必进入 B40', GREEN),
+    ]
+    for i, (y, h, title, detail, fill) in enumerate(rows):
+        d.card(32, y, 496, h, title, detail, fill, size=24)
+        if i < len(rows) - 1:
+            d.arrow([(280, y + h + 7), (280, rows[i+1][0] - 10)], color='teal')
+    d.rule(676)
+    d.rect(32, 703, 496, 124, WHITE)
+    d.text(50, 739, '同一组合中的基底 B40', size=24, weight=600)
+    d.text(50, 777, '含 (52,0)：workers=12', size=23)
+    d.text(50, 811, '尚无 (53,0)，无法单独回答 R53', size=22, color=MUTED)
+    d.text(280, 875, 'R53 使用：B40 ＋ Δ53', size=24, weight=600, anchor='middle')
+    d.text(280, 915, '40 是 bbolt 事务号；53 是 KV 主修订。', size=21, color=MUTED, anchor='middle')
+    d.save()
+
+
+def etcd_buffer_read_handoff():
+    d = Drawing('etcd-buffer-read-handoff', 1130, '批次切换时，保住读者自己的组合', '教学时序 · 向下为时间 · 没有后续新写入')
+    rows = [
+        ('① R53 捕获读取组合', 'B40 ＋ Δ53 的稳定副本', '(53,0) 由 Δ53 提供，值为 13', WHITE),
+        ('② 在协调锁内提交事务 41', '当前共享读取状态重置', '打开新基底 B41，已含 (53,0)', GREEN),
+        ('③ 已有 R53 继续读取', '仍使用 B40 ＋ 自己的 Δ53', '记录没有消失 → 返回 13', PEACH),
+        ('④ 新读取采用新基底 B41', '修订 53 已有后端依据', '缓存可保留同值记录 → 返回 13', GREEN),
+        ('⑤ R53 结束，解除旧视图占用', '旧视图的使用者全结束后', '才关闭旧 bbolt 只读事务', WHITE),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + i * 176
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y + 34, title, size=24, weight=600)
+        d.text(50, y + 76, state, size=23)
+        d.text(50, y + 112, detail, size=22, color=MUTED)
+        if i < len(rows) - 1:
+            d.arrow([(280, y + 142), (280, y + 164)], color='teal')
+    d.rule(990)
+    d.text(280, 1028, '缓冲副本可以按版本共享，不复制整份数据库。', size=20, anchor='middle')
+    d.text(280, 1067, '提交不要求每份缓存副本立即变空。', size=22, color=MUTED, anchor='middle')
+    d.text(280, 1105, '要求每位读者的组合始终能解释所需修订。', size=20, color=MUTED, anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3740,7 +3786,8 @@ def main():
                 etcd_defrag_free_slots, etcd_defrag_compact_copy,
                 etcd_cindex_shared_commit, etcd_cindex_replay_two_cases,
                 bbolt_meta_cow_roots, bbolt_meta_sync_order,
-                bbolt_reader_snapshot_roots, bbolt_reader_page_release]
+                bbolt_reader_snapshot_roots, bbolt_reader_page_release,
+                etcd_buffer_read_lookup, etcd_buffer_read_handoff]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

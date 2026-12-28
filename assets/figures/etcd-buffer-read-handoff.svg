@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1130" viewBox="0 0 560 1130" role="img" aria-labelledby="title desc">
+<title id="title">批次切换时，保住读者自己的组合</title><desc id="desc">教学时序 · 向下为时间 · 没有后续新写入</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1130" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">批次切换时，保住读者自己的组合</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学时序 · 向下为时间 · 没有后续新写入</text>
+<rect x="32" y="112" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① R53 捕获读取组合</text>
+<text x="50" y="188" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">B40 ＋ Δ53 的稳定副本</text>
+<text x="50" y="224" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">(53,0) 由 Δ53 提供，值为 13</text>
+<path d="M 280 254 L 280 276" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="288" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="322" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">② 在协调锁内提交事务 41</text>
+<text x="50" y="364" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">当前共享读取状态重置</text>
+<text x="50" y="400" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">打开新基底 B41，已含 (53,0)</text>
+<path d="M 280 430 L 280 452" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="464" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="498" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">③ 已有 R53 继续读取</text>
+<text x="50" y="540" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">仍使用 B40 ＋ 自己的 Δ53</text>
+<text x="50" y="576" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">记录没有消失 → 返回 13</text>
+<path d="M 280 606 L 280 628" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="640" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="674" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">④ 新读取采用新基底 B41</text>
+<text x="50" y="716" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">修订 53 已有后端依据</text>
+<text x="50" y="752" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">缓存可保留同值记录 → 返回 13</text>
+<path d="M 280 782 L 280 804" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="816" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">⑤ R53 结束，解除旧视图占用</text>
+<text x="50" y="892" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">旧视图的使用者全结束后</text>
+<text x="50" y="928" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">才关闭旧 bbolt 只读事务</text>
+<path d="M 32 990 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1028" fill="#18283b" font-size="20" font-weight="400" text-anchor="middle">缓冲副本可以按版本共享，不复制整份数据库。</text>
+<text x="280" y="1067" fill="#5b6877" font-size="22" font-weight="400" text-anchor="middle">提交不要求每份缓存副本立即变空。</text>
+<text x="280" y="1105" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">要求每位读者的组合始终能解释所需修订。</text>
+</g>
+</svg>

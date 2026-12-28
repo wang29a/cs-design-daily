@@ -692,6 +692,15 @@
       "source": "2026-12-27-etcd-snapshot-reader-pages.md",
       "id": "2026-12-27-etcd-snapshot-reader-pages",
       "insight": "固定旧根还不够，分配器必须等旧读者离开才重用页面；并发的代价落在空间与读事务生命周期上。"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "etcd 的后端批次还没提交，为什么已经能读到新值",
+      "subtitle": "一份稳定基底和一份读取缓冲，怎样共同接住已应用的新修订",
+      "topic": "数据库与存储",
+      "source": "2026-12-28-etcd-buffered-read-view.md",
+      "id": "2026-12-28-etcd-buffered-read-view",
+      "insight": "读取固定的是基底与近期修改的完整组合；让批次提交延后，就必须同时保护修订发布与视图交接。"
     }
   ]
 }
