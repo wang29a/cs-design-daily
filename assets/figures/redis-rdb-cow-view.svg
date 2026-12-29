@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1030" viewBox="0 0 560 1030" role="img" aria-labelledby="title desc">
+<title id="title">同名虚拟页，写入后去向分离</title><desc id="desc">教学映射 · 每页 4 KiB · 箭头表示两页映射</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1030" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">同名虚拟页，写入后去向分离</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学映射 · 每页 4 KiB · 箭头表示两页映射</text>
+<text x="32" y="122" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① fork 后：两边共享物理页</text>
+<rect x="32" y="146" width="236" height="86" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="150.0" y="180" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">主进程 A、B</text>
+<text x="150.0" y="211" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">A→17，B→18</text>
+<rect x="292" y="146" width="236" height="86" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="410.0" y="180" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">子进程 A、B</text>
+<text x="410.0" y="211" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">A→17，B→18</text>
+<path d="M 150 240 L 150 257 L 205 257 L 205 274" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<path d="M 410 240 L 410 257 L 355 257 L 355 274" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="286" width="496" height="116" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="320" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">共享物理页 17、18</text>
+<text x="50" y="357" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">17：workers=12</text>
+<text x="50" y="389" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">18：quota=9</text>
+<path d="M 32 441 H 528" stroke="#d9dfdc"/>
+<text x="32" y="483" fill="#18283b" font-size="23" font-weight="600" text-anchor="start">② MSET 后，SET 又改 workers</text>
+<rect x="32" y="507" width="236" height="86" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="150.0" y="541" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">主进程 A、B</text>
+<text x="150.0" y="572" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">A→27，B→28</text>
+<rect x="292" y="507" width="236" height="86" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="410.0" y="541" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">子进程 A、B</text>
+<text x="410.0" y="572" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">A→17，B→18</text>
+<path d="M 150 601 L 150 630" fill="none" stroke="#a54426" stroke-width="2.5" marker-end="url(#rust)"/>
+<path d="M 410 601 L 410 630" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="642" width="236" height="138" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="48" y="678" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">主进程私有页</text>
+<text x="48" y="719" fill="#18283b" font-size="20" font-weight="400" text-anchor="start">27：workers=13→14</text>
+<text x="48" y="757" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">28：quota=10</text>
+<rect x="292" y="642" width="236" height="138" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="308" y="678" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">子进程旧页</text>
+<text x="308" y="719" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">17：workers=12</text>
+<text x="308" y="757" fill="#18283b" font-size="22" font-weight="400" text-anchor="start">18：quota=9</text>
+<text x="280" y="833" fill="#18283b" font-size="23" font-weight="400" text-anchor="middle">子进程始终从自己的映射读到 (12,9)</text>
+<text x="280" y="875" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">父进程在自己的新页上前进到 (14,10)</text>
+<path d="M 32 916 H 528" stroke="#d9dfdc"/>
+<text x="280" y="953" fill="#18283b" font-size="20" font-weight="400" text-anchor="middle">模型只画两页，复制量为 2 × 4 KiB = 8 KiB。</text>
+<text x="280" y="992" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">假定孩子仍保留旧页；省略其他内存布局。</text>
+</g>
+</svg>

@@ -3714,6 +3714,63 @@ def etcd_buffer_read_handoff():
     d.save()
 
 
+def redis_rdb_cow_view():
+    d = Drawing('redis-rdb-cow-view', 1030, '同名虚拟页，写入后去向分离', '教学映射 · 每页 4 KiB · 箭头表示两页映射')
+    d.text(32, 122, '① fork 后：两边共享物理页', size=24, weight=600)
+    d.card(32, 146, 236, 86, '主进程 A、B', 'A→17，B→18', size=24)
+    d.card(292, 146, 236, 86, '子进程 A、B', 'A→17，B→18', size=24)
+    d.arrow([(150, 240), (150, 257), (205, 257), (205, 274)], color='teal')
+    d.arrow([(410, 240), (410, 257), (355, 257), (355, 274)], color='teal')
+    d.rect(32, 286, 496, 116, GREEN)
+    d.text(50, 320, '共享物理页 17、18', size=24, weight=600)
+    d.text(50, 357, '17：workers=12', size=23)
+    d.text(50, 389, '18：quota=9', size=23)
+    d.rule(441)
+    d.text(32, 483, '② MSET 后，SET 又改 workers', size=23, weight=600)
+    d.card(32, 507, 236, 86, '主进程 A、B', 'A→27，B→28', PEACH, size=24)
+    d.card(292, 507, 236, 86, '子进程 A、B', 'A→17，B→18', GREEN, size=24)
+    d.arrow([(150, 601), (150, 630)], color='rust')
+    d.arrow([(410, 601), (410, 630)], color='teal')
+    d.rect(32, 642, 236, 138, PEACH)
+    d.text(48, 678, '主进程私有页', size=24, weight=600)
+    d.text(48, 719, '27：workers=13→14', size=20)
+    d.text(48, 757, '28：quota=10', size=22)
+    d.rect(292, 642, 236, 138, GREEN)
+    d.text(308, 678, '子进程旧页', size=24, weight=600)
+    d.text(308, 719, '17：workers=12', size=22)
+    d.text(308, 757, '18：quota=9', size=22)
+    d.text(280, 833, '子进程始终从自己的映射读到 (12,9)', size=23, anchor='middle')
+    d.text(280, 875, '父进程在自己的新页上前进到 (14,10)', size=22, anchor='middle')
+    d.rule(916)
+    d.text(280, 953, '模型只画两页，复制量为 2 × 4 KiB = 8 KiB。', size=20, anchor='middle')
+    d.text(280, 992, '假定孩子仍保留旧页；省略其他内存布局。', size=20, color=MUTED, anchor='middle')
+    d.save()
+
+
+def redis_rdb_save_boundary():
+    d = Drawing('redis-rdb-save-boundary', 1130, '保存成功，覆盖的仍是开始时的状态', '教学时序 · 向下为时间 · 只用 RDB 恢复')
+    rows = [
+        ('① fork：固定 (12,9)', '主进程 dirty=5', '回复 Background saving started', WHITE),
+        ('② 主进程执行 MSET、SET', '内存 (14,10)；dirty=8', '子进程仍保存 (12,9)', PEACH),
+        ('③ 子进程写临时 RDB', 'temp-<pid>.rdb ← (12,9)', '写完后刷新、同步并关闭文件', WHITE),
+        ('④ 发布新 RDB，成功退出', 'rename → 同步所在目录', 'dump.rdb 保存 (12,9)', GREEN),
+        ('⑤ 主进程确认本次成功', 'dirty：8−5=3', '后台期间的修改仍需后续保存', GREEN),
+    ]
+    for i, (title, state, detail, fill) in enumerate(rows):
+        y = 112 + i * 176
+        d.rect(32, y, 496, 134, fill)
+        d.text(50, y + 34, title, size=24, weight=600)
+        d.text(50, y + 76, state, size=23)
+        d.text(50, y + 112, detail, size=22, color=MUTED)
+        if i < len(rows) - 1:
+            d.arrow([(280, y + 142), (280, y + 164)], color='teal')
+    d.rule(990)
+    d.text(280, 1028, '只加载本次 RDB → 恢复 (12,9)', size=24, anchor='middle')
+    d.text(280, 1067, '在线的 (14,10) 没有自动补入这份文件。', size=21, color=MUTED, anchor='middle')
+    d.text(280, 1105, 'dirty 是变更计数，既非页数也非修订号。', size=20, color=MUTED, anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3787,7 +3844,8 @@ def main():
                 etcd_cindex_shared_commit, etcd_cindex_replay_two_cases,
                 bbolt_meta_cow_roots, bbolt_meta_sync_order,
                 bbolt_reader_snapshot_roots, bbolt_reader_page_release,
-                etcd_buffer_read_lookup, etcd_buffer_read_handoff]
+                etcd_buffer_read_lookup, etcd_buffer_read_handoff,
+                redis_rdb_cow_view, redis_rdb_save_boundary]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

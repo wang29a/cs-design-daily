@@ -701,6 +701,15 @@
       "source": "2026-12-28-etcd-buffered-read-view.md",
       "id": "2026-12-28-etcd-buffered-read-view",
       "insight": "读取固定的是基底与近期修改的完整组合；让批次提交延后，就必须同时保护修订发布与视图交接。"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Redis 保存快照，为什么先创建一个子进程",
+      "subtitle": "稳定视图交给操作系统，后台结果怎样覆盖正确的保存边界",
+      "topic": "数据库与存储",
+      "source": "2026-12-29-redis-background-rdb-fork.md",
+      "id": "2026-12-29-redis-background-rdb-fork",
+      "insight": "fork 保留开始时的私有视图，写时复制把成本交给后续修改；保存完成仍只覆盖那个起点。"
     }
   ]
 }
