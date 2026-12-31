@@ -3771,6 +3771,49 @@ def redis_rdb_save_boundary():
     d.save()
 
 
+def redis_aof_base_tail():
+    d = Drawing('redis-aof-base-tail', 1050, '两条恢复路线，共用同一段后缀', '教学模型 · 向下为加载和重放 · 数值为状态')
+    rows = [
+        (112, '旧路线：加载 B1', '(workers, quota) = (12,9)', WHITE),
+        (264, '重放 I1', 'INCR 两次，SET quota 10 → (14,10)', WHITE),
+        (416, '重放 I2', 'INCR 一次，SET quota 11 → (15,11)', GREEN),
+        (654, '新路线：直接加载 B2', '(workers, quota) = (14,10)', PEACH),
+        (806, '重放同一份 I2', 'INCR 一次，SET quota 11 → (15,11)', GREEN),
+    ]
+    for i,(y,title,detail,fill) in enumerate(rows):
+        d.card(32,y,496,112,title,detail,fill,size=24)
+        if i in [0,1,3]: d.arrow([(280,y+120),(280,y+140)],color='teal')
+    d.rule(584)
+    d.text(280,624,'B2 已吸收 B1 ＋ I1，I2 仍须保留',size=23,weight=600,anchor='middle')
+    d.rule(953)
+    d.text(280,992,'错接 B2 ＋ I1 ＋ I2 → workers=17',size=22,color=RUST,anchor='middle')
+    d.text(280,1026,'基线不等于全部历史；增量不能重复重放。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
+def redis_aof_manifest_handoff():
+    d = Drawing('redis-aof-manifest-handoff', 1130, '先发布可恢复组合，再清理旧文件', '教学时序 · M0/M1/M2 是清单版本的代称')
+    rows = [
+        ('① 开始前：M0', '有效组合：B1 ＋ I1', '在线状态 (14,10)', WHITE),
+        ('② 创建 I2，先发布 M1', '有效组合：B1 ＋ I1 ＋ I2', '切换追加目标后才 fork', GREEN),
+        ('③ 子进程准备 B2', 'B2 保存 (14,10)，尚未发布', 'I2 收下新写入；M1 继续有效', PEACH),
+        ('④ 发布 M2', '有效组合：B2 ＋ I2', '两条路线都恢复到 (15,11)', GREEN),
+        ('⑤ 清理历史文件', 'B1、I1 可回收；I2 继续写', '删除落后只多占空间，提前会断链', WHITE),
+    ]
+    for i,(title,state,detail,fill) in enumerate(rows):
+        y=112+i*176
+        d.rect(32,y,496,134,fill)
+        d.text(50,y+34,title,size=24,weight=600)
+        d.text(50,y+76,state,size=23)
+        d.text(50,y+112,detail,size=22,color=MUTED)
+        if i<4:d.arrow([(280,y+142),(280,y+164)],color='teal')
+    d.rule(990)
+    d.text(280,1028,'B2 已存在，不能替代清单已经发布的证据。',size=21,anchor='middle')
+    d.text(280,1067,'M2 发布前必须保住 M1 需要的全部文件。',size=21,color=MUTED,anchor='middle')
+    d.text(280,1105,'图示为正常同步边界，不是实际故障追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3845,7 +3888,8 @@ def main():
                 bbolt_meta_cow_roots, bbolt_meta_sync_order,
                 bbolt_reader_snapshot_roots, bbolt_reader_page_release,
                 etcd_buffer_read_lookup, etcd_buffer_read_handoff,
-                redis_rdb_cow_view, redis_rdb_save_boundary]
+                redis_rdb_cow_view, redis_rdb_save_boundary,
+                redis_aof_base_tail, redis_aof_manifest_handoff]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

@@ -710,6 +710,15 @@
       "source": "2026-12-29-redis-background-rdb-fork.md",
       "id": "2026-12-29-redis-background-rdb-fork",
       "insight": "fork 保留开始时的私有视图，写时复制把成本交给后续修改；保存完成仍只覆盖那个起点。"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Redis 重写 AOF 时，新写入怎样接到新文件后面",
+      "subtitle": "基线吸收历史，增量保留后缀，恢复清单负责发布正确的组合",
+      "topic": "数据库与存储",
+      "source": "2026-12-31-redis-aof-rewrite-manifest.md",
+      "id": "2026-12-31-redis-aof-rewrite-manifest",
+      "insight": "先为新写入切出增量，让旧组合持续可恢复，再发布新基线与同一增量的组合，最后清理旧文件。"
     }
   ]
 }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1050" viewBox="0 0 560 1050" role="img" aria-labelledby="title desc">
+<title id="title">两条恢复路线，共用同一段后缀</title><desc id="desc">教学模型 · 向下为加载和重放 · 数值为状态</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1050" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">两条恢复路线，共用同一段后缀</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学模型 · 向下为加载和重放 · 数值为状态</text>
+<rect x="32" y="112" width="496" height="112" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">旧路线：加载 B1</text>
+<text x="280.0" y="177" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">(workers, quota) = (12,9)</text>
+<path d="M 280 232 L 280 252" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="264" width="496" height="112" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="298" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">重放 I1</text>
+<text x="280.0" y="329" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">INCR 两次，SET quota 10 → (14,10)</text>
+<path d="M 280 384 L 280 404" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="416" width="496" height="112" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="450" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">重放 I2</text>
+<text x="280.0" y="481" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">INCR 一次，SET quota 11 → (15,11)</text>
+<rect x="32" y="654" width="496" height="112" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="688" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">新路线：直接加载 B2</text>
+<text x="280.0" y="719" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">(workers, quota) = (14,10)</text>
+<path d="M 280 774 L 280 794" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="806" width="496" height="112" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="840" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">重放同一份 I2</text>
+<text x="280.0" y="871" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">INCR 一次，SET quota 11 → (15,11)</text>
+<path d="M 32 584 H 528" stroke="#d9dfdc"/>
+<text x="280" y="624" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">B2 已吸收 B1 ＋ I1，I2 仍须保留</text>
+<path d="M 32 953 H 528" stroke="#d9dfdc"/>
+<text x="280" y="992" fill="#a54426" font-size="22" font-weight="400" text-anchor="middle">错接 B2 ＋ I1 ＋ I2 → workers=17</text>
+<text x="280" y="1026" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">基线不等于全部历史；增量不能重复重放。</text>
+</g>
+</svg>
