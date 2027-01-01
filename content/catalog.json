@@ -719,6 +719,15 @@
       "source": "2026-12-31-redis-aof-rewrite-manifest.md",
       "id": "2026-12-31-redis-aof-rewrite-manifest",
       "insight": "先为新写入切出增量，让旧组合持续可恢复，再发布新基线与同一增量的组合，最后清理旧文件。"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Redis 写入已返回，怎样再等副本追上这次修改",
+      "subtitle": "固定本连接的复制前缀，区分副本处理、磁盘同步与故障切换的承诺",
+      "topic": "数据库与存储",
+      "source": "2027-01-01-redis-wait-replication-offset.md",
+      "id": "2027-01-01-redis-wait-replication-offset",
+      "insight": "把本连接已产生的复制位置固定为等待目标，再按实际 ACK 前缀计数；等待结果只证明它所检查的那层完成条件。"
     }
   ]
 }

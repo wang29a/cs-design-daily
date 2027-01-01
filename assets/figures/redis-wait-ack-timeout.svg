@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1020" viewBox="0 0 560 1020" role="img" aria-labelledby="title desc">
+<title id="title">同一等待目标，两种结束条件</title><desc id="desc">教学时序 · 向下为先后 · 每个分支独立推演</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1020" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">同一等待目标，两种结束条件</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学时序 · 向下为先后 · 每个分支独立推演</text>
+<rect x="32" y="112" width="496" height="116" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">共同起点：目标 1040</text>
+<text x="280.0" y="177" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">R1=1080，R2=1000 → 计数 1</text>
+<path d="M 280 236 L 280 269" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="282" width="496" height="184" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="319" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">分支一：有效确认先到</text>
+<text x="50" y="365" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">R2 报告已处理到 1120</text>
+<text x="50" y="408" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">两个副本都覆盖 1040 → 返回 2</text>
+<text x="50" y="446" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">M 上 workers=15 保留</text>
+<path d="M 32 510 H 528" stroke="#d9dfdc"/>
+<rect x="32" y="554" width="496" height="184" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="591" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">分支二：超时处理先到</text>
+<text x="50" y="637" fill="#18283b" font-size="24" font-weight="400" text-anchor="start">R2 仍未覆盖 1040</text>
+<text x="50" y="680" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">只有一个副本达标 → 返回 1</text>
+<text x="50" y="718" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">M 上 workers=15 仍然保留</text>
+<path d="M 32 790 H 528" stroke="#d9dfdc"/>
+<text x="280" y="836" fill="#18283b" font-size="23" font-weight="600" text-anchor="middle">WAIT 超时不撤销已经执行的 SET。</text>
+<text x="280" y="883" fill="#18283b" font-size="22" font-weight="400" text-anchor="middle">调用方必须比较返回数量与要求数量。</text>
+<text x="280" y="930" fill="#5b6877" font-size="22" font-weight="400" text-anchor="middle">普通 ACK 不等于 AOF 已完成 fsync。</text>
+<text x="280" y="977" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">位置与时序为教学设定，不表示定时精度。</text>
+</g>
+</svg>

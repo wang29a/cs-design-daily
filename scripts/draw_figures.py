@@ -3814,6 +3814,44 @@ def redis_aof_manifest_handoff():
     d.save()
 
 
+def redis_wait_offset_target():
+    d = Drawing('redis-wait-offset-target', 880, '等待自己的写入，不追逐移动终点', '教学位置 · 单位为复制流字节位置 · 非实测')
+    rows=[
+        (112,'A 的 WAIT 2 1000','捕获目标 w=1040，保持不变',WHITE),
+        (268,'M 的当前复制位置','另一连接 B 写入后：1080',WHITE),
+        (424,'R1 已确认：1080','1080 ≥ 1040 → 计入',GREEN),
+        (580,'R2 已确认：1000','1000 < 1040 → 不计入',PEACH),
+    ]
+    for y,title,detail,fill in rows:d.card(32,y,496,116,title,detail,fill,size=24)
+    d.rule(742)
+    d.text(280,784,'当前计数 1 < 要求 2，A 继续等待',size=24,weight=600,anchor='middle')
+    d.text(280,827,'主节点自己不算进要求的副本数量。',size=22,color=MUTED,anchor='middle')
+    d.save()
+
+
+def redis_wait_ack_timeout():
+    d = Drawing('redis-wait-ack-timeout', 1020, '同一等待目标，两种结束条件', '教学时序 · 向下为先后 · 每个分支独立推演')
+    d.card(32,112,496,116,'共同起点：目标 1040','R1=1080，R2=1000 → 计数 1',WHITE,size=24)
+    d.arrow([(280,236),(280,269)],color='teal')
+    d.rect(32,282,496,184,GREEN)
+    d.text(50,319,'分支一：有效确认先到',size=24,weight=600)
+    d.text(50,365,'R2 报告已处理到 1120',size=24)
+    d.text(50,408,'两个副本都覆盖 1040 → 返回 2',size=23)
+    d.text(50,446,'M 上 workers=15 保留',size=22,color=MUTED)
+    d.rule(510)
+    d.rect(32,554,496,184,PEACH)
+    d.text(50,591,'分支二：超时处理先到',size=24,weight=600)
+    d.text(50,637,'R2 仍未覆盖 1040',size=24)
+    d.text(50,680,'只有一个副本达标 → 返回 1',size=23)
+    d.text(50,718,'M 上 workers=15 仍然保留',size=22,color=MUTED)
+    d.rule(790)
+    d.text(280,836,'WAIT 超时不撤销已经执行的 SET。',size=23,weight=600,anchor='middle')
+    d.text(280,883,'调用方必须比较返回数量与要求数量。',size=22,anchor='middle')
+    d.text(280,930,'普通 ACK 不等于 AOF 已完成 fsync。',size=22,color=MUTED,anchor='middle')
+    d.text(280,977,'位置与时序为教学设定，不表示定时精度。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3889,7 +3927,8 @@ def main():
                 bbolt_reader_snapshot_roots, bbolt_reader_page_release,
                 etcd_buffer_read_lookup, etcd_buffer_read_handoff,
                 redis_rdb_cow_view, redis_rdb_save_boundary,
-                redis_aof_base_tail, redis_aof_manifest_handoff]
+                redis_aof_base_tail, redis_aof_manifest_handoff,
+                redis_wait_offset_target, redis_wait_ack_timeout]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')
