@@ -728,6 +728,15 @@
       "source": "2027-01-01-redis-wait-replication-offset.md",
       "id": "2027-01-01-redis-wait-replication-offset",
       "insight": "把本连接已产生的复制位置固定为等待目标，再按实际 ACK 前缀计数；等待结果只证明它所检查的那层完成条件。"
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Redis 已经复制了写入，怎样再确认它可靠落盘",
+      "subtitle": "后台同步任务怎样发布完成前缀，再把结果接回本机与副本的等待条件",
+      "topic": "数据库与存储",
+      "source": "2027-01-02-redis-waitaof-fsync-frontier.md",
+      "id": "2027-01-02-redis-waitaof-fsync-frontier",
+      "insight": "让同步任务携带它要证明的位置，完成后发布这份前缀，再分别检查本机与副本的同步确认。"
     }
   ]
 }

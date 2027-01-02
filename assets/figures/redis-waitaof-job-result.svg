@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1130" viewBox="0 0 560 1130" role="img" aria-labelledby="title desc">
+<title id="title">任务完成，发布它捕获的那份位置</title><desc id="desc">教学时序 · 向下为先后 · M 已同步到 1040</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="1130" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">任务完成，发布它捕获的那份位置</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学时序 · 向下为先后 · M 已同步到 1040</text>
+<rect x="32" y="112" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">① R1 提交同步任务 J1080</text>
+<text x="50" y="188" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">相应 AOF 已写出，任务位置 1080</text>
+<text x="50" y="224" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">任务同时携带文件描述符</text>
+<path d="M 280 254 L 280 276" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="288" width="496" height="134" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="322" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">② 主线程继续处理到 1200</text>
+<text x="50" y="364" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">任务 J1080 仍在后台进行</text>
+<text x="50" y="400" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">在线进度与任务目标分别前进</text>
+<path d="M 280 430 L 280 452" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="464" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="498" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">③ 工作线程同步成功</text>
+<text x="50" y="540" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">发布任务捕获的位置 1080</text>
+<text x="50" y="576" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">不能直接冒用最新处理位置 1200</text>
+<path d="M 280 606 L 280 628" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="640" width="496" height="134" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="674" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">④ R1 主线程接入完成结果</text>
+<text x="50" y="716" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">F_R1=1080，向 M 报告 FACK</text>
+<text x="50" y="752" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">报告传递的是同步完成前缀</text>
+<path d="M 280 782 L 280 804" fill="none" stroke="#287467" stroke-width="2.5" marker-end="url(#teal)"/>
+<rect x="32" y="816" width="496" height="134" rx="10" fill="#e7f2ed" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="850" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">⑤ M 收到远端确认</text>
+<text x="50" y="892" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">本机 1040，R1 同步确认 1080</text>
+<text x="50" y="928" fill="#5b6877" font-size="22" font-weight="400" text-anchor="start">都覆盖目标 1040 → 返回 [1,1]</text>
+<path d="M 32 990 H 528" stroke="#d9dfdc"/>
+<text x="280" y="1028" fill="#18283b" font-size="21" font-weight="400" text-anchor="middle">完成依据绑定任务，不能追着最新数字走。</text>
+<text x="280" y="1067" fill="#5b6877" font-size="21" font-weight="400" text-anchor="middle">本地同步、结果发布、远端报告分别完成。</text>
+<text x="280" y="1105" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">位置与交错为教学设定，不是运行追踪。</text>
+</g>
+</svg>

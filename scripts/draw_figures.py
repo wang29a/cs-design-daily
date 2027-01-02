@@ -3852,6 +3852,43 @@ def redis_wait_ack_timeout():
     d.save()
 
 
+def redis_waitaof_two_frontiers():
+    d = Drawing('redis-waitaof-two-frontiers', 900, '已经处理，不等于已经同步完成', '教学位置 · 同一连接目标 w=1040 · 非实测')
+    d.card(32,112,496,104,'WAITAOF 1 1 2000','要求：本机 1 份，副本至少 1 份',WHITE,size=24)
+    for y,name in [(262,'M'),(422,'R1'),(582,'R2')]:
+        d.rect(32,y,496,120,PEACH)
+        d.text(50,y+34,name+'：已处理到 1120',size=24,weight=600)
+        d.text(50,y+77,'已发布同步位置 F=1000',size=23)
+        d.text(50,y+109,'1000 < 1040 → 同步条件未满足',size=21,color=MUTED)
+    d.rule(750)
+    d.text(280,795,'当前完成数量：[本机 0，副本 0]',size=24,weight=600,anchor='middle')
+    d.text(280,842,'普通复制确认不能替代同步确认。',size=22,color=MUTED,anchor='middle')
+    d.save()
+
+
+def redis_waitaof_job_result():
+    d = Drawing('redis-waitaof-job-result', 1130, '任务完成，发布它捕获的那份位置', '教学时序 · 向下为先后 · M 已同步到 1040')
+    rows=[
+        ('① R1 提交同步任务 J1080','相应 AOF 已写出，任务位置 1080','任务同时携带文件描述符',WHITE),
+        ('② 主线程继续处理到 1200','任务 J1080 仍在后台进行','在线进度与任务目标分别前进',PEACH),
+        ('③ 工作线程同步成功','发布任务捕获的位置 1080','不能直接冒用最新处理位置 1200',GREEN),
+        ('④ R1 主线程接入完成结果','F_R1=1080，向 M 报告 FACK','报告传递的是同步完成前缀',WHITE),
+        ('⑤ M 收到远端确认','本机 1040，R1 同步确认 1080','都覆盖目标 1040 → 返回 [1,1]',GREEN),
+    ]
+    for i,(title,state,detail,fill) in enumerate(rows):
+        y=112+i*176
+        d.rect(32,y,496,134,fill)
+        d.text(50,y+34,title,size=24,weight=600)
+        d.text(50,y+76,state,size=23)
+        d.text(50,y+112,detail,size=22,color=MUTED)
+        if i<4:d.arrow([(280,y+142),(280,y+164)],color='teal')
+    d.rule(990)
+    d.text(280,1028,'完成依据绑定任务，不能追着最新数字走。',size=21,anchor='middle')
+    d.text(280,1067,'本地同步、结果发布、远端报告分别完成。',size=21,color=MUTED,anchor='middle')
+    d.text(280,1105,'位置与交错为教学设定，不是运行追踪。',size=20,color=MUTED,anchor='middle')
+    d.save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     drawings = [pipe_flow, pipe_eof, vm_mapping, cow_states, wal_commit, wal_readers,
@@ -3928,7 +3965,8 @@ def main():
                 etcd_buffer_read_lookup, etcd_buffer_read_handoff,
                 redis_rdb_cow_view, redis_rdb_save_boundary,
                 redis_aof_base_tail, redis_aof_manifest_handoff,
-                redis_wait_offset_target, redis_wait_ack_timeout]
+                redis_wait_offset_target, redis_wait_ack_timeout,
+                redis_waitaof_two_frontiers, redis_waitaof_job_result]
     for draw in drawings:
         draw()
     print(f'Generated {len(drawings)} teaching diagrams in assets/figures/')

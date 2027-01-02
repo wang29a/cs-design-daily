@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="900" viewBox="0 0 560 900" role="img" aria-labelledby="title desc">
+<title id="title">已经处理，不等于已经同步完成</title><desc id="desc">教学位置 · 同一连接目标 w=1040 · 非实测</desc>
+<defs>
+<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18283b"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#287467"/></marker>
+<marker id="rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a54426"/></marker>
+</defs>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif">
+<rect x="0" y="0" width="560" height="900" rx="12" fill="#f7f5f0" stroke="none" stroke-width="1.5"/>
+<text x="32" y="48" fill="#18283b" font-size="26" font-weight="650" text-anchor="start">已经处理，不等于已经同步完成</text>
+<text x="32" y="80" fill="#5b6877" font-size="20" font-weight="400" text-anchor="start">教学位置 · 同一连接目标 w=1040 · 非实测</text>
+<rect x="32" y="112" width="496" height="104" rx="10" fill="#fffefb" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="280.0" y="146" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">WAITAOF 1 1 2000</text>
+<text x="280.0" y="177" fill="#5b6877" font-size="20" font-weight="400" text-anchor="middle">要求：本机 1 份，副本至少 1 份</text>
+<rect x="32" y="262" width="496" height="120" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="296" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">M：已处理到 1120</text>
+<text x="50" y="339" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已发布同步位置 F=1000</text>
+<text x="50" y="371" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">1000 &lt; 1040 → 同步条件未满足</text>
+<rect x="32" y="422" width="496" height="120" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="456" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">R1：已处理到 1120</text>
+<text x="50" y="499" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已发布同步位置 F=1000</text>
+<text x="50" y="531" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">1000 &lt; 1040 → 同步条件未满足</text>
+<rect x="32" y="582" width="496" height="120" rx="10" fill="#fae9df" stroke="#d9dfdc" stroke-width="1.5"/>
+<text x="50" y="616" fill="#18283b" font-size="24" font-weight="600" text-anchor="start">R2：已处理到 1120</text>
+<text x="50" y="659" fill="#18283b" font-size="23" font-weight="400" text-anchor="start">已发布同步位置 F=1000</text>
+<text x="50" y="691" fill="#5b6877" font-size="21" font-weight="400" text-anchor="start">1000 &lt; 1040 → 同步条件未满足</text>
+<path d="M 32 750 H 528" stroke="#d9dfdc"/>
+<text x="280" y="795" fill="#18283b" font-size="24" font-weight="600" text-anchor="middle">当前完成数量：[本机 0，副本 0]</text>
+<text x="280" y="842" fill="#5b6877" font-size="22" font-weight="400" text-anchor="middle">普通复制确认不能替代同步确认。</text>
+</g>
+</svg>
